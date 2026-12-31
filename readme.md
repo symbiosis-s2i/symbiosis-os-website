@@ -16,15 +16,16 @@ section or a file that is not there, a letter the serif does not have.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page. 22 sections, Bulgarian in the markup so it reads and indexes without JavaScript |
-| `styles.css` | Webfaces, reset, keyframes, hover and focus states, breakpoints, and the arrival effects |
-| `app.js` | Language, menu, reveal, scroll chrome, the dial, bars and slate, the button that stops the motion |
+| `index.html` | The page, Bulgarian in the markup so it reads and indexes without JavaScript |
+| `styles.css` | Fonts, colours, layout, breakpoints and the motion |
+| `app.js` | Language, menu, the hero's video line, the line of the story, the industry buttons |
 | `i18n.js` | Bulgarian and English: every `data-i` (text) and `data-ia` (attribute) of the markup |
 | `404.html` | What the server shows for an address that does not exist |
 | `robots.txt`, `sitemap.xml` | For search engines: both languages |
 | `_headers` | Security and cache headers. Netlify reads it; another server needs the same lines in its own settings |
-| `assets/fonts/` | Subset woff2: Inter and JetBrains Mono (variable, Latin and Cyrillic), the serif, a symbol face |
-| `assets/img/` | 3 portraits, 2 marks, the icons, and `share.jpg` (1200 x 630, shown when a link is shared) |
+| `assets/fonts/` | woff2, Latin and Cyrillic: Manrope, Unbounded and JetBrains Mono (the app's own fonts), and the serif |
+| `assets/img/` | 3 portraits, the mark, the icons, and `share-2.jpg` (1200 x 630, shown when a link is shared) |
+| `assets/img/app/` | Screens of the app, each in Bulgarian and English and for desktop and phone |
 
 ## Language
 
@@ -40,29 +41,26 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
 - **Text lives in two places.** Bulgarian is in `index.html` and in `i18n.js`; English only in `i18n.js`. The title and the
   description are also in `META` in `app.js`, and the questions also in the structured data at the top of `index.html`.
   `scripts/check.mjs` compares them.
-- **A dash never starts a line.** The space before " – " is a non-breaking one (U+00A0), and in headings also the one in
-  "Symbiosis OS".
-- **The serif.** The last line of the hero, the big statement ("Повече бизнес. Повече живот.") and the step number of the
-  Synema slate are set in Playfair Display italic. The two `serif-*.woff2` files hold only the letters those texts need. A
-  new text there needs its letters added to the files and to the `unicode-range` in `styles.css`; otherwise the word shows
-  in two different fonts.
-- **Numbers from research carry their source.** Each figure in "Какво показват изследванията" and "Защо това е важно" links
-  to where it comes from. A figure without a source that can be opened does not go on the page.
-- **Samples say that they are samples.** The dashboard and the chat are drawn, not real: their bars read "Примерни данни"
-  and "Примерен разговор".
-- **Inline styles beat class selectors.** The page was drawn in a tool without stylesheets and keeps its inline styles.
-  Every hover rule in `styles.css` carries `!important` for that reason. If you add a hover state, follow the same pattern
-  or it will silently do nothing.
-- **`data-mob` and `data-wide`** say what a phone or a narrow window leaves out. They are media queries in `styles.css`; do
-  not add a resize listener for them. The header is one line at every width, in both languages.
-- **Effects are hooked by class, and armed by the script that releases them.** Anything that starts hidden or dimmed
-  (`.sym-arm`, `.sym-step`, `.sym-chip`, `.sym-x`) gets its class from `app.js`, next to the observer that switches it on.
-  Without JavaScript, or with reduced motion, nothing is armed and the page is complete. Do not hide something in
-  `styles.css` alone.
-- **Whatever moves by itself can be stopped.** A new loop goes through `initLoopGate` in `app.js` (it pauses outside the
-  screen) and into the `.sym-still` rule in `styles.css` (the button under the portraits stops it).
-- **Keep selectors cheap.** A rule whose last part is a bare tag, `*`, or a `:has()` is tried on every element each time
-  anything restyles, and the reveal restyles cards on every frame. Give the element a class or a `data-` attribute and
-  address that. Create pointer effects inside `@media (hover: hover)` rather than hiding them outside it.
-- **The symbol face matters.** `✓ ✕ ◆ ◉ ✦ →` and the other geometric marks exist in neither Inter nor JetBrains Mono.
-  Without `SymIcons` in the font stack, iOS and Android show several of them as colour emoji.
+- **`data-ia` holds one or more `attribute:key` pairs**, separated by a space. The app's screens differ by language, so their
+  `src`, `srcset` and (where it differs) `height` are texts in `i18n.js` too.
+- **It looks like the app on purpose.** Colours, fonts and shapes are those of the app's dark theme (`:root` in `styles.css`):
+  a flat ground, hairlines, one filled button style, sentence case, weights 400 and 500, nothing below 11px. No glow, no
+  gradient text, no emoji, no decorative icons.
+- **The hero is one picture.** The progress line of the video ends exactly at the dot "Гледано докрай" in the client's card.
+  `fit()` in `app.js` places the card; `--bar` in `styles.css` is the height of the line. Change one, look at the other.
+- **The screens are real, the client is made up.** `assets/img/app/` are photographs of the app's demo with sample data; the
+  chat, the signed offer and the task list are drawn in HTML. "Велур ООД" and Стоян Велев do not exist, and the section says
+  so. When the app changes its look, take the screens again (1300 px wide for the widest, webp).
+- **Everything is there without JavaScript.** All eight industry texts, the links of the header and the finished hero show;
+  the `<noscript>` styles in the head do that.
+- **Motion happens once.** The hero plays for five seconds and stops; the line of the story follows the scroll. With reduced
+  motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
+- **Links from before the redesign still work.** `MOVED` in `app.js` sends the old section names (`#synema`, `#features`,
+  `#compare` ...) to the new ones.
+- **A dash never starts a line.** The space before " – " is a non-breaking one (U+00A0).
+- **The serif.** "Един организъм." and "Повече бизнес. Повече живот." are set in Playfair Display italic (`class="serif"`).
+  The two `serif-*.woff2` files hold only the letters those texts need. A new text there needs its letters added to the
+  files and to the `unicode-range` in `styles.css`; otherwise the word shows in two different fonts.
+- **Numbers from research carry their source.** Each figure in the strip under the hero links to where it comes from. A
+  figure without a source that can be opened does not go on the page.
+- **A changed file in `assets/` gets a new name.** Browsers keep the old one for a day (`_headers`).

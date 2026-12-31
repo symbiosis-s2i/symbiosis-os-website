@@ -35,11 +35,13 @@ for (const [, , key, text] of page.matchAll(/<([a-z0-9]+)\b[^>]*\sdata-i="([^"]+
   if (!(key in bg)) say(`${key}: used in index.html, not in i18n.js`);
   else if (plain(text) !== bg[key]) say(`${key}: index.html says "${plain(text)}", i18n.js says "${bg[key]}"`);
 }
-for (const [tag, attribute, key] of page.matchAll(/<[^>]*\sdata-ia="([^":]+):([^"]+)"[^>]*>/g)) {
-  used.add(key);
-  const value = tag.match(new RegExp(`\\s${attribute}="([^"]*)"`));
-  if (!(key in bg)) say(`${key}: used in index.html, not in i18n.js`);
-  else if (!value || plain(value[1]) !== bg[key]) say(`${key}: the ${attribute} in index.html is not the text in i18n.js`);
+for (const [tag, pairs] of page.matchAll(/<[^>]*\sdata-ia="([^"]+)"[^>]*>/g)) {
+  for (const [attribute, key] of pairs.split(' ').map((pair) => pair.split(':'))) {
+    used.add(key);
+    const value = tag.match(new RegExp(`\\s${attribute}="([^"]*)"`));
+    if (!(key in bg)) say(`${key}: used in index.html, not in i18n.js`);
+    else if (!value || plain(value[1]) !== bg[key]) say(`${key}: the ${attribute} in index.html is not the text in i18n.js`);
+  }
 }
 for (const key of Object.keys(bg)) if (!used.has(key)) say(`${key}: in i18n.js, used nowhere`);
 
@@ -60,13 +62,15 @@ questions.forEach((question, i) => {
 // 4. what the page points at is there
 const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) if (!ids.has(id)) say(`#${id}: a link leads to a section that is not there`);
-const files = [...page.matchAll(/(?:src|href)="([^"#?:]+)"/g), ...css.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]);
+// The pictures of the app differ by language: their paths are texts of i18n.js.
+const pictures = [...Object.values(bg), ...Object.values(en)].filter((text) => String(text).startsWith('assets/'));
+const files = [...[...page.matchAll(/(?:src|srcset|href)="([^"#?:]+)"/g), ...css.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]), ...pictures];
 for (const file of new Set(files)) if (!file.startsWith('data:') && !existsSync(join(root, file))) say(`${file}: the file is not there`);
 
 // 5. the serif files hold only the letters in their ranges (styles.css)
 const ranges = [...css.matchAll(/font-family: 'Playfair Display';[\s\S]*?unicode-range: ([^;]+);/g)].flatMap((m) => m[1].split(','))
   .map((range) => range.trim().slice(2).split('-').map((n) => parseInt(n, 16)));
-for (const [, key] of page.matchAll(/data-i="([^"]+)"[^>]*Playfair Display/g)) {
+for (const [, key] of page.matchAll(/class="serif" data-i="([^"]+)"/g)) {
   for (const texts of [bg, en]) {
     const missing = [...new Set(texts[key])].filter((c) => !ranges.some(([from, to = from]) => c.codePointAt(0) >= from && c.codePointAt(0) <= to));
     if (missing.length) say(`${key}: the serif has no "${missing.join('')}" (readme.md, "The serif")`);

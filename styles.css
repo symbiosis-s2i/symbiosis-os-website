@@ -1,70 +1,12 @@
-/* Symbiosis - stylesheet.
-
-   The design this page carries was authored in Claude Design, where the
-   component runtime forbids stylesheets: every rule lived in an inline
-   style attribute, hover states lived in a `style-hover` attribute the
-   runtime read, and the only breakpoint was a JS resize listener at
-   1180px. This file is what that design needs in order to survive as a
-   real page - webfonts that actually carry the weights and scripts they
-   claim, hover and focus states the browser resolves on its own, and
-   breakpoints that hold when JavaScript does not run.
-
-   Layout still lives in the inline styles the design shipped with. That
-   is deliberate: rewriting 1,376 of them into classes would be a
-   redesign in everything but name, and the point of this pass is to keep
-   the design intact while making it correct. */
-
-/* ============================================================
-   1. Typefaces
-
-   The reference declared Inter at 300/400/500/600/700 and pointed all
-   five weights at the same static Regular file, so every heading above
-   400 was drawn by the browser's synthetic bold. These are the real
-   variable faces, with the Cyrillic subsets the Bulgarian copy needs.
-
-   SymIcons is a 21-glyph subset of DejaVu Sans covering the geometric
-   marks the design uses as icons - the play triangle, the checks, the
-   diamonds, the arrows. Neither Inter nor JetBrains Mono contains any of
-   them; without this face the platform resolves them, and iOS and
-   Android resolve several as colour emoji.
-   ============================================================ */
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('assets/fonts/inter-lat.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
-                 U+2074, U+20AC, U+2122, U+2202, U+2212;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('assets/fonts/inter-cyr.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('assets/fonts/mono-lat.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
-                 U+2074, U+20AC, U+2122, U+2202, U+2212;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('assets/fonts/mono-cyr.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
+/* Symbiosis OS landing page. The colours, type and shapes are the app's own dark theme: a flat ground, hairlines, one filled
+   button style, sentence case, weights 400 and 500. Motion happens once and is over within five seconds.
+   All fonts are served from this site. */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('assets/fonts/manrope-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('assets/fonts/manrope-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url('assets/fonts/unbounded-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url('assets/fonts/unbounded-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/jbmono-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/jbmono-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 /* Three things are set in the serif italic: the last line of the hero, the big statement in the middle of the page and the
    step number of the slate. The two files hold only the letters these need, in both languages, at the one weight in use.
    A letter that is not in the ranges below falls back to Georgia and the word ends up in two fonts, so a new text here needs
@@ -74,7 +16,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/serif-lat.woff2') format('woff2');
+  src: url('assets/fonts/serif-lat-2.woff2') format('woff2');
   unicode-range: U+0020, U+002E, U+0030-0039, U+004D, U+004F, U+0061-0062, U+0065-0067, U+0069, U+006C-006F, U+0072-0073, U+0075;
 }
 @font-face {
@@ -82,1121 +24,262 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/serif-cyr.woff2') format('woff2');
+  src: url('assets/fonts/serif-cyr-2.woff2') format('woff2');
   unicode-range: U+0415, U+041F, U+0430-0438, U+043C-043E, U+0440-0442, U+0447, U+044A;
 }
 
-@font-face {
-  font-family: 'SymIcons';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('assets/fonts/sym.woff2') format('woff2');
-  unicode-range: U+2190-21BB, U+2248, U+2261, U+2264-2265, U+2318,
-                 U+25A0-25FF, U+270E, U+2713, U+2715, U+2726, U+273A;
-}
-
-/* ============================================================
-   2. Ground
-   ============================================================ */
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  background: #08080a;
-  /* The fixed header is 64–70px tall; anchored sections have to clear it. */
-  scroll-padding-top: 92px;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background: #08080a;
-  color: #a9a9ba;
-  font-family: Inter, SymIcons, system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-img { display: block; max-width: 100%; }
-a { color: #8aa6ff; text-decoration: none; }
-a:hover { color: #ffffff; }
-summary::-webkit-details-marker { display: none; }
-
-::selection { background: #5b7bff; color: #fff; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #08080a; }
-::-webkit-scrollbar-thumb { background: #23232e; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #35354a; }
-
-/* The reference shipped no focus styles at all. On a page whose primary
-   action is a link, that leaves a keyboard user with the UA default and
-   nothing else. */
-:focus-visible {
-  outline: 2px solid #8aa6ff;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.skip {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 200;
-  padding: 12px 20px;
-  background: #f6f6f9;
-  color: #08080a;
-  font-weight: 600;
-  border-radius: 0 0 12px 0;
-}
-.skip:focus { left: 0; color: #08080a; }
-
-/* ============================================================
-   3. Motion
-   ============================================================ */
-
-@keyframes symPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(138,166,255,.55); }
-  70%  { box-shadow: 0 0 0 11px rgba(138,166,255,0); }
-  100% { box-shadow: 0 0 0 0 rgba(138,166,255,0); }
-}
-@keyframes symMarqL { from { transform: translate3d(0,0,0); }    to { transform: translate3d(-50%,0,0); } }
-@keyframes symMarqR { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
-@keyframes symFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@keyframes symScan  { 0% { transform: translateY(-10%); opacity: 0; } 12% { opacity: .7; } 88% { opacity: .7; } 100% { transform: translateY(1000%); opacity: 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  /* The universal selector does not match pseudo-elements, so `*` alone
-     left the two ambient drift layers running for a visitor who had asked
-     for no motion - confirmed with document.getAnimations(). */
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* ============================================================
-   4. Hover and focus
-
-   Generated from the 118 `style-hover` attributes the runtime used to
-   read, deduplicated to 20 distinct states. Inline style attributes
-   outrank a class selector, so each declaration carries !important in
-   order to win on hover. :focus-visible is paired with every one so a
-   keyboard reaches the same states a mouse does.
-   ============================================================ */
-
-[data-hv="hv0"]:hover,[data-hv="hv0"]:focus-visible{background:rgba(91,123,255,0.22) !important;border-color:rgba(138,166,255,0.6) !important}
-[data-hv="hv1"]:hover,[data-hv="hv1"]:focus-visible{background:rgba(255,155,74,0.2) !important;border-color:rgba(255,155,74,0.6) !important}
-[data-hv="hv2"]:hover,[data-hv="hv2"]:focus-visible{color:#f6f6f9 !important;background:rgba(255,255,255,0.05) !important}
-[data-hv="hv3"]:hover,[data-hv="hv3"]:focus-visible{border-color:rgba(255,255,255,0.2) !important;color:#f6f6f9 !important}
-[data-hv="hv4"]:hover,[data-hv="hv4"]:focus-visible{background:rgba(255,255,255,0.07) !important;border-color:rgba(255,255,255,0.24) !important}
-[data-hv="hv5"]:hover,[data-hv="hv5"]:focus-visible{transform:translateY(-1px) !important;box-shadow:0 10px 26px -10px rgba(43,78,230,.55) !important}
-[data-hv="hv6"]:hover,[data-hv="hv6"]:focus-visible{transform:translateY(-2px) !important;box-shadow:0 18px 44px -14px rgba(43,78,230,.5) !important}
-[data-hv="hv7"]:hover,[data-hv="hv7"]:focus-visible{background:rgba(255,255,255,0.07) !important;border-color:rgba(255,255,255,0.28) !important}
-[data-hv="hv8"]:hover,[data-hv="hv8"]:focus-visible{border-color:rgba(255,155,74,0.4) !important;transform:translateY(-3px) !important}
-[data-hv="hv9"]:hover,[data-hv="hv9"]:focus-visible{border-color:rgba(138,166,255,0.4) !important;transform:translateY(-4px) !important}
-[data-hv="hv10"]:hover,[data-hv="hv10"]:focus-visible{background:rgba(255,255,255,0.14) !important}
-[data-hv="hv11"]:hover,[data-hv="hv11"]:focus-visible{background:#101017 !important}
-[data-hv="hv12"]:hover,[data-hv="hv12"]:focus-visible{color:#8aa6ff !important}
-[data-hv="hv13"]:hover,[data-hv="hv13"]:focus-visible{border-color:rgba(138,166,255,0.35) !important;transform:translateY(-4px) !important}
-[data-hv="hv14"]:hover,[data-hv="hv14"]:focus-visible{border-color:rgba(138,166,255,0.45) !important;color:#f6f6f9 !important}
-[data-hv="hv15"]:hover,[data-hv="hv15"]:focus-visible{border-color:rgba(138,166,255,0.3) !important}
-[data-hv="hv16"]:hover,[data-hv="hv16"]:focus-visible{border-color:rgba(138,166,255,0.48) !important}
-[data-hv="hv17"]:hover,[data-hv="hv17"]:focus-visible{transform:translateY(-2px) !important;box-shadow:0 20px 50px -14px rgba(43,78,230,.55) !important}
-[data-hv="hv18"]:hover,[data-hv="hv18"]:focus-visible{background:rgba(255,255,255,0.08) !important;border-color:rgba(255,255,255,0.3) !important}
-[data-hv="hv19"]:hover,[data-hv="hv19"]:focus-visible{color:#f6f6f9 !important}
-
-/* A coarse pointer has no hover. Leaving the lift transforms in place
-   there makes a tap look like it dragged the card. */
-@media (hover: none) {
-  [data-hv]:hover { transform: none !important; box-shadow: none !important; }
-}
-
-/* ============================================================
-   5. Breakpoints
-
-   The reference had none. The runtime toggled `display` from a resize
-   listener, so the header collapsed only after JavaScript ran, and
-   everything else relied entirely on clamp(). These are the same
-   decisions expressed where they belong, plus the reflow the band
-   between 560px and 1180px turned out to need.
-   ============================================================ */
-
-@media (max-width: 1179.98px) {
-  [data-mob="hide"] { display: none !important; }
-  [data-mob="only"] { display: flex !important; }
-}
-/* The header is one line, in both languages. The Bulgarian one is the longer: with its links and two buttons it needs
-   1,100px, with the "try the platform" button 1,305px, with the maker's pill 1,455px. What does not fit is left out and
-   never wrapped: the button is in the hero and in the phone menu, and the maker is named at the top of the hero. */
-[data-sym-nav] a,
-[data-sym-nav] span { white-space: nowrap; }
-@media (max-width: 1499.98px) {
-  [data-wide="maker"] { display: none !important; }
-}
-@media (max-width: 1339.98px) {
-  [data-wide="try"] { display: none !important; }
-}
-@media (min-width: 1180px) {
-  [data-mob="only"] { display: none !important; }
-}
-
-/* The Synema section is the page's one grid with a fixed two-column
-   template - every other grid uses auto-fit and folds on its own. With no
-   media query it held both columns all the way down: at 390px that is a
-   148px card beside a 196px one, three words to a line, which is what
-   "glitching and hard to read" looked like. Once stacked, the slate must
-   stop sticking: pinned in a single column it would sit on top of the very
-   steps it is describing. */
-@media (max-width: 900px) {
-  [data-col2] { grid-template-columns: minmax(0, 1fr) !important; }
-  [data-sticky-col] { position: static !important; }
-}
-
-/* Below ~560px the header's right-hand cluster - language tabs, the
-   booking button and the menu button - needs 273px next to a 118px
-   wordmark, and the row runs 35px past a 390px screen. Because body
-   clips overflow-x there is no scrollbar to reveal it: the menu button
-   simply sits off the edge of the phone, unreachable. The booking
-   button is the one of the three that is already repeated inside the
-   menu panel and again in the hero, so it is the one that goes. */
-@media (max-width: 560px) {
-  [data-sym-nav] a[data-hv="hv5"] { display: none; }
-}
-
-/* The narrowest phones, and a page enlarged to 400%: the row was wider than the screen and the menu button stood
-   outside it. The gaps close first, then the name gives way and the mark stays. */
-@media (max-width: 359.98px) {
-  [data-sym-nav] { gap: 10px !important; padding-left: 12px !important; padding-right: 12px !important; }
-  [data-sym-nav] > div { gap: 6px !important; }
-}
-@media (max-width: 339.98px) {
-  [data-sym-nav] > a > span { display: none; }
-}
-
-/* The footer's navigation row renders 22px tall, two pixels under the 24×24
-   floor WCAG 2.5.8 sets for every pointer, not only touch. They are
-   standalone links in a row rather than links inside a sentence, so the
-   inline exception does not cover them. */
-[data-hv="hv19"] {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-/* Beyond that every control clears 24×24. On a touch screen it is still a
-   small thing to hit, so the controls - as opposed to the citation links,
-   which are quiet small print by design - get a 44px floor where the
-   pointer is coarse. */
-@media (pointer: coarse) {
-  [data-sym-nav] a,
-  [data-sym-menu] a,
-  [data-sym-lang],
-  [data-act],
-  a[data-hv],
-  summary {
-    min-height: 44px;
-  }
-  /* Short labels - "FAQ", "Вход" - are tall enough but too narrow to hit. */
-  [data-sym-lang],
-  a[data-hv="hv19"] { min-width: 44px; }
-}
-
-/* --- quiet links: words with a line under them, for the ways in that are not the main one --- */
-a[data-quiet] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: rgba(169, 188, 255, .38);
-  text-underline-offset: 5px;
-}
-a[data-quiet]:hover,
-a[data-quiet]:focus-visible { text-decoration-color: currentColor; }
-
-/* --- the button that stops everything that moves by itself (app.js, initStill) --- */
-[data-sym-still] {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 32px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: .8rem;
-  color: #8f8fa3;
-  cursor: pointer;
-  transition: color .25s;
-}
-[data-sym-still][hidden] { display: none; }
-@media (pointer: coarse) { [data-sym-still] { min-height: 44px; } }
-[data-sym-still]:hover { color: #f6f6f9; }
-[data-sym-still]::before {
-  content: '';
-  box-sizing: border-box;
-  width: 9px;
-  height: 10px;
-  border: solid currentColor;
-  border-width: 0 3px;
-}
-.sym-still [data-sym-still]::before {
-  border-color: transparent transparent transparent currentColor;
-  border-width: 5px 0 5px 9px;
-}
-.sym-still body::before,
-.sym-still body::after,
-.sym-still [data-sym-strip],
-.sym-still [style*="symMarq"],
-.sym-still [style*="symPulse"],
-.sym-still [style*="#ff5a5a"]::after,
-.sym-still [data-persona]::after,
-.sym-still [data-chat-card]::before,
-.sym-still [data-gridfield]::after { animation-play-state: paused !important; }
-
-/* ============================================================
-   6. Ambient drift
-
-   Two fixed layers of very soft brand light behind the whole page, moving
-   slowly enough that you register it as depth rather than as animation.
-   Both live on `body`, below the content wrapper, so nothing overlays text
-   and the measured contrast is unaffected.
-
-   They are `position: fixed` with `transform` animations, which keeps them
-   on the compositor - they cost nothing on scroll and never trigger layout.
-   The two durations are deliberately not multiples of each other, so the
-   combined pattern takes about twenty minutes to repeat.
-   ============================================================ */
-
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  inset: -25%;
-  z-index: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-
-body::before {
-  background:
-    radial-gradient(32% 30% at 24% 26%, rgba(91, 123, 255, .10), transparent 64%),
-    radial-gradient(28% 26% at 76% 66%, rgba(122, 77, 255, .085), transparent 62%);
-  animation: symDriftA 67s ease-in-out infinite alternate;
-}
-
-body::after {
-  background:
-    radial-gradient(26% 24% at 66% 18%, rgba(255, 155, 74, .045), transparent 62%),
-    radial-gradient(30% 28% at 16% 78%, rgba(138, 166, 255, .06), transparent 64%);
-  animation: symDriftB 89s ease-in-out infinite alternate;
-}
-
-@keyframes symDriftA {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); }
-  to   { transform: translate3d(4%, 3%, 0) scale(1.14); }
-}
-@keyframes symDriftB {
-  from { transform: translate3d(3%, 2%, 0) scale(1.1); }
-  to   { transform: translate3d(-4%, -3%, 0) scale(1); }
-}
-
-/* The wrapper painted its own opaque ground, which would have sat on top of
-   the drift. `body` carries the ground colour now and the wrapper is a
-   transparent stacking context above the two layers. */
-[data-sym-root] {
-  background: transparent !important;
-  position: relative;
-  z-index: 1;
-}
-
-/* ============================================================
-   7. Detail
-
-   Four devices, all of them borrowed from what the hero already does, so
-   the rest of the page reads as the same design rather than as a quieter
-   version of it. Every one of them is decorative and sits behind or over
-   content without touching layout, so nothing here can change a measured
-   number.
-   ============================================================ */
-
-/* --- the hero's ruled field, echoed in four sections ------------------ */
-[data-gridfield] {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
-  background-size: 88px 88px;
-  mask-image: radial-gradient(ellipse 72% 58% at 50% 34%, #000 6%, transparent 76%);
-  -webkit-mask-image: radial-gradient(ellipse 72% 58% at 50% 34%, #000 6%, transparent 76%);
-}
-/* the field is the section's first child, so everything after it needs to
-   sit above without each one declaring a z-index */
-[data-gridfield] ~ * { position: relative; z-index: 1; }
-
-/* --- the pointer spotlight ------------------------------------------- */
-[data-spot] {
-  position: relative;
-  isolation: isolate;
-}
-/* Both lights exist only where there is a pointer to follow, and the ring
-   only on the card under it. A pseudo-element that is merely hidden is
-   still styled every time its card is - and the cards are restyled on every
-   frame of their entrance - so on a phone neither is created at all. */
-@media (hover: hover) {
-  [data-spot]::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity .35s ease;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(138, 166, 255, .13),
-      transparent 68%
-    );
-  }
-  [data-spot]:hover::after { opacity: 1; }
-
-  /* The same light, caught by the card's edge: a hairline ring that is only
-     lit near the pointer. The two-layer mask leaves just the 1px rim of the
-     gradient. */
-  [data-spot]:hover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    padding: 1px;
-    border-radius: inherit;
-    pointer-events: none;
-    animation: symRingIn .35s ease both;
-    background: radial-gradient(
-      200px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(170, 188, 255, .8),
-      transparent 70%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-  }
-}
-@keyframes symRingIn { from { opacity: 0; } to { opacity: 1; } }
-
-/* --- a specular sweep across the primary action ----------------------- */
-a[data-hv="hv5"],
-a[data-hv="hv6"],
-a[data-hv="hv17"] {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-a[data-hv="hv5"]::after,
-a[data-hv="hv6"]::after,
-a[data-hv="hv17"]::after {
-  content: '';
-  position: absolute;
-  top: -60%;
-  bottom: -60%;
-  left: -40%;
-  width: 34%;
-  z-index: -1;
-  pointer-events: none;
-  transform: translateX(-220%) rotate(18deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .30), transparent);
-}
-a[data-hv="hv5"]:hover::after,
-a[data-hv="hv6"]:hover::after,
-a[data-hv="hv17"]:hover::after,
-a[data-hv="hv5"]:focus-visible::after,
-a[data-hv="hv6"]:focus-visible::after,
-a[data-hv="hv17"]:focus-visible::after {
-  animation: symSweep .9s cubic-bezier(.3, .7, .3, 1) 1;
-}
-@keyframes symSweep {
-  from { transform: translateX(-220%) rotate(18deg); }
-  to   { transform: translateX(560%) rotate(18deg); }
-}
-
-/* --- a rule beside every section eyebrow ------------------------------ */
-[data-i$=".eyebrow"] {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 14px;
-}
-[data-i$=".eyebrow"]::after {
-  content: '';
-  width: clamp(26px, 5vw, 72px);
-  height: 1px;
-  background: currentColor;
-  opacity: .38;
-}
-/* the two eyebrows that already sit inside a pill have their own frame */
-/* (Both spellings: once a script sets any inline property on an element, the
-   browser rewrites its whole style attribute with a space after each colon,
-   and a selector that quotes the original text stops matching. The reveal
-   touches these, so without the second form the pill grew a rule the moment
-   it had faded in.) */
-[data-i$=".eyebrow"][style*="border-radius:999px"]::after,
-[data-i$=".eyebrow"][style*="border-radius: 999px"]::after { display: none; }
-
-/* ============================================================
-   8. Section seams
-
-   Nine sections alternated a flat #0b0b0f band against the #08080a ground,
-   each ruled top and bottom with a 1px hairline. That is two hard edges per
-   section: the rule itself, and an instant step in value beside it. Twenty
-   hairlines down the page, each announcing "a section ends here".
-
-   The band is a gradient now. It starts and ends on the ground colour, so
-   the eye never meets an edge - the value rises over the first stretch of
-   the section and falls again over the last. 14% of the section height at
-   each end is 55–200px of ramp at the heights these sections actually run.
-   ============================================================ */
-
-section[data-band] {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 255, 255, .014) 14%,
-    rgba(255, 255, 255, .014) 86%,
-    transparent 100%
-  );
-}
-
-/* Below the fold the sections are short enough that a percentage ramp gets
-   thin. Fixed stops keep the fade the same physical length on a phone. */
-@media (max-width: 700px) {
-  section[data-band] {
-    background: linear-gradient(
-      180deg,
-      transparent 0px,
-      rgba(255, 255, 255, .014) 90px,
-      rgba(255, 255, 255, .014) calc(100% - 90px),
-      transparent 100%
-    );
-  }
-}
-
-/* ============================================================
-   9. Tile rows
-
-   Fourteen of the page's tile groups paint their own gap: a 1px gap over a
-   light background is what draws the hairline between cells. As a grid,
-   any item count that does not divide by the column count leaves painted
-   tracks over - and a painted empty track looks exactly like an empty
-   tile. Three stats in a two-column grid left one; four list items in a
-   three-column grid left two.
-
-   A wrapping flex row has no tracks. The last row's items grow to fill it,
-   so there is nothing left over to paint. `--fb` carries each group's
-   original minimum width so the wrap points are unchanged.
-   ============================================================ */
-
-[data-fillrow] > * {
-  flex: 1 1 var(--fb, 150px);
-  min-width: 0;
-}
-
-/* Five cards in one row: a title of one line keeps the room of two, so every text starts on the same line. */
-@media (min-width: 1180px) {
-  [data-titles="2"] > * > :first-child { min-height: 52px; }
-}
-
-/* The audit card is a short list beside six cards of text. With equal halves the texts wrapped into narrow columns and
-   left a quarter of the audit card empty. */
-@media (min-width: 1024px) {
-  [data-audit] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; }
-}
-
-/* Wide instruments scroll inside their own box rather than pushing the
-   page sideways. */
-[data-scroll-x] {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
-/* ============================================================
-   10. The cinematic layer
-
-   Rim light on the hero personas, a sheen across the character vault,
-   instruments in Synema and AI Search that look operated rather than
-   printed. Everything here is decorative, touches no layout box, and
-   animates only transform, opacity and filter, so the compositor
-   carries all of it. The reduced-motion block in section 3 already
-   catches every keyframe and transition below, pseudo-elements
-   included; the pieces that need JavaScript are armed from app.js so a
-   page without it hides nothing.
-   ============================================================ */
-
-/* --- hero strip: volumetric rim light on the persona cards ------------
-   The portraits are keyed blue from one side and filled amber from the
-   other; the hover glow repeats that pair as a radial wash anchored at
-   the top-right corner. The overlay is oversized and drifts slowly
-   while hovered, so the light reads as volume, not as a sticker. */
-
-[data-persona]::after {
-  content: "";
-  position: absolute;
-  inset: -30%;
-  pointer-events: none;
-  background: radial-gradient(circle at 80% 20%,
-    rgba(91, 123, 255, 0.35), rgba(255, 155, 74, 0.15) 50%, transparent 80%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transform: translate3d(0, 0, 0);
-  transition: opacity .7s cubic-bezier(.16, 1, .3, 1);
-  animation: symRimDrift 6s ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-[data-persona]:hover::after {
-  opacity: 1;
-  animation-play-state: running;
-}
-@keyframes symRimDrift {
-  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  to   { transform: translate3d(-3%, 2.5%, 0) rotate(5deg) scale(1.06); }
-}
-
-/* The tilt in app.js reads the cursor against a card the marquee is
-   still carrying sideways; holding the belt still under the pointer is
-   what makes the tilt legible. The animation arrives as an inline
-   shorthand, hence the !important - same reason as section 4. */
-@media (hover: hover) {
-  [data-sym-strip]:hover { animation-play-state: paused !important; }
-}
-
-/* --- hero strip: the REC light ----------------------------------------
-   The dot pulsed the page's blue - the one place blue is wrong, because
-   a recording light throbs red. The inline symPulse is stood down in
-   favour of a red core glow and an expanding ping. */
-
-[data-sym-strip] span[style*="#ff5a5a"] {
-  position: relative;
-  animation: none !important;
-  filter: drop-shadow(0 0 5px rgba(255, 90, 90, 0.8));
-}
-[data-sym-strip] span[style*="#ff5a5a"]::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    rgba(255, 90, 90, 0.85) 0%, rgba(255, 90, 90, 0) 70%);
-  transform: scale(.4);
-  opacity: 0;
-  animation: symRecPing 2s cubic-bezier(.16, 1, .3, 1) infinite;
-}
-@keyframes symRecPing {
-  0%   { transform: scale(.4);  opacity: .9; }
-  70%  { transform: scale(2.2); opacity: 0; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-
-/* --- hero strip: a frame of a video ------------------------------------
-   The same character as on the card before it, closer up and speaking: the
-   words of the caption with the ones being said marked, the way the editor
-   writes them on a finished video, and a line for how far it has played. */
-
-[data-clip-words] {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 26px;
-  text-align: center;
-  font-size: clamp(.95rem, 1.35vw, 1.14rem);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -.015em;
-  color: #fff;
-  text-wrap: balance;
-}
-[data-clip-words] b {
-  font-weight: inherit;
-  padding: 1px 7px 2px;
-  border-radius: 6px;
-  background: #6b3af0;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-[data-clip-bar] {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, .24);
-  overflow: hidden;
-}
-[data-clip-bar] i { display: block; height: 100%; border-radius: 99px; background: #f6f6f9; }
-
-/* the ring that leaves a step's number as it lights (section 11) */
-@keyframes symRipple {
-  0%   { transform: scale(1);   opacity: .7; }
-  100% { transform: scale(2.1); opacity: 0; }
-}
-
-/* --- character vault: anisotropic sheen across the portrait -----------
-   One pass per hover, glass over metal: a broad blue band with a narrow
-   white glint riding its centre, run across the image wrapper - not the
-   whole card, so the copy below stays matte. */
-
-[data-hv="hv9"] > div:first-child::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, 0.18) 50%, transparent 56%),
-    linear-gradient(105deg, transparent 30%, rgba(138, 166, 255, 0.25) 50%, transparent 70%);
-  transform: translate3d(-130%, 0, 0);
-}
-[data-hv="hv9"]:hover > div:first-child::after,
-[data-hv="hv9"]:focus-visible > div:first-child::after {
-  animation: symSheen .95s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-@keyframes symSheen {
-  from { transform: translate3d(-130%, 0, 0); }
-  to   { transform: translate3d(130%, 0, 0); }
-}
-
-/* --- Synema slate: the rail acknowledges each step change ------------- */
-
-[data-slate-rail] { transform-origin: 50% 50%; }
-.sym-rail-pulse {
-  animation: symRailPulse .5s cubic-bezier(.16, 1, .3, 1);
-}
-@keyframes symRailPulse {
-  0%   { transform: scaleY(1);   filter: brightness(1); }
-  35%  { transform: scaleY(2.6); filter: brightness(1.7); }
-  100% { transform: scaleY(1);   filter: brightness(1); }
-}
-
-/* --- AI chat: the streaming caret (class armed from app.js) ----------- */
-
-.sym-typing::after {
-  content: "|";
-  margin-left: 2px;
-  color: #6ee7ff;
-  animation: symCaret .8s steps(1, end) infinite;
-}
-@keyframes symCaret { 50% { opacity: 0; } }
-
-/* --- AI chat: a laser running the card's border -----------------------
-   A conic gradient clipped to a hairline ring by the two-layer mask.
-   The registered property is what lets the angle itself animate; a
-   browser without @property keeps a still highlight on the border. The
-   card carries its own hook in the markup (data-chat-card): addressed
-   through :has(), as it first was, every change anywhere inside any div
-   sent the browser back to re-check that div - over four thousand
-   restyles in one scroll down the page. */
-
-@property --symLaser {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-[data-chat-card] { position: relative; }
-[data-chat-card]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  padding: 1px;
-  background: conic-gradient(from var(--symLaser),
-    transparent 0deg, transparent 308deg,
-    rgba(138, 166, 255, 0.85) 344deg, #c6d1ff 355deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 2;
-  animation: symLaserOrbit 6s linear infinite;
-}
-@keyframes symLaserOrbit { to { --symLaser: 360deg; } }
-
-/* --- AI search: the diagnostic beam over the ruled field --------------
-   The field's own radial mask clips this pseudo-element with it, so the
-   beam lights the grid while it crosses it and dissolves where the grid
-   does - which is the point: it scans the instrument, not the copy. */
-
-#aisearch [data-gridfield]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 10%;
-  pointer-events: none;
-  background: linear-gradient(90deg,
-    transparent, rgba(255, 155, 74, 0.4), transparent);
-  -webkit-mask: linear-gradient(180deg, transparent, #000 48%, #000 52%, transparent);
-  mask: linear-gradient(180deg, transparent, #000 48%, #000 52%, transparent);
-  opacity: 0;
-  animation: symScanY 8s cubic-bezier(.45, .05, .55, .95) infinite;
-}
-@keyframes symScanY {
-  0%   { transform: translateY(-60%);  opacity: 0; }
-  10%  { opacity: .6; }
-  88%  { opacity: .6; }
-  100% { transform: translateY(950%); opacity: 0; }
-}
-
-/* --- AI search: the audit ticks land one by one -----------------------
-   app.js arms the class pair only when the observer that fires it can
-   also run; without JavaScript, or under reduced motion, the marks
-   simply stand. */
-
-.sym-check-pop > span:first-child {
-  transform: scale(0);
-  opacity: 0;
-}
-.sym-check-pop.sym-in > span:first-child {
-  /* the overshoot is authored in the keyframes (0 -> 1.25 -> 1); the
-     curve between them decelerates cleanly rather than bouncing again */
-  animation: symCheckPop .55s cubic-bezier(.16, 1, .3, 1) var(--symCheckD, 0ms) forwards;
-}
-@keyframes symCheckPop {
-  0%   { transform: scale(0) rotate(-30deg);   opacity: 0; }
-  60%  { transform: scale(1.25) rotate(4deg);  opacity: 1; }
-  100% { transform: scale(1) rotate(0deg);     opacity: 1; }
-}
-
-/* --- the unconditional loops stop when nobody can see them ------------
-   The REC ping, the chat card's border laser and the AI-search beam are
-   the three loops above that run without a hover to start them. app.js
-   parks each one (.sym-idle) while its host is offscreen; without
-   JavaScript they simply run, like every other ambient layer here. */
-
-[data-sym-strip] span[style*="#ff5a5a"].sym-idle::after,
-[data-chat-card].sym-idle::before,
-#aisearch [data-gridfield].sym-idle::after {
-  animation-play-state: paused;
-}
-/* the marquee belts and the "live" dots carry their animation inline */
-.sym-idle[style*="symMarq"],
-.sym-idle[style*="symPulse"] {
-  animation-play-state: paused !important;
-}
-
-/* --- no label below 11px, on any screen -------------------------------
-   The small mono labels (research sources, units, chart, step and chat
-   labels, the REC tag) were drawn at 9 to 10.9px. They now read at 11px
-   everywhere; it was already so on phones. */
-[style*="font-size:.58rem"],
-[style*="font-size:.6rem"],
-[style*="font-size:.62rem"],
-[style*="font-size:.64rem"],
-[style*="font-size:.66rem"],
-[style*="font-size:.68rem"],
-/* the same sizes as the browser rewrites them after a script has touched
-   the element's inline style (see the note on the eyebrow pills) */
-[style*="font-size: 0.58rem"],
-[style*="font-size: 0.6rem"],
-[style*="font-size: 0.62rem"],
-[style*="font-size: 0.64rem"],
-[style*="font-size: 0.66rem"],
-[style*="font-size: 0.68rem"] {
-  font-size: 11px !important;
-}
-
-
-/* ============================================================
-   11. Arrivals
-
-   Things that happen once, when a part of the page reaches the reader, and
-   a few that answer the reader directly. All of it moves transform and
-   opacity only, apart from three colour fades on elements a few pixels
-   across. Everything that starts hidden or dimmed is armed from app.js
-   (.sym-arm), in the same breath as the observer that
-   releases it: without JavaScript, or with reduced motion, the page is
-   simply complete. The reduced-motion block in section 3 shortens every
-   animation and transition here to nothing.
-   ============================================================ */
-
-/* --- section headlines arrive word by word ---------------------------- */
-.sym-w {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(.42em);
-  animation: symWord .7s cubic-bezier(.2, .7, .2, 1) both;
-}
-@keyframes symWord {
-  from { opacity: 0; transform: translateY(.42em); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* --- the rule beside each eyebrow draws itself ------------------------ */
-[data-i$=".eyebrow"].sym-arm::after {
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform .9s cubic-bezier(.2, .7, .2, 1) .3s;
-}
-[data-i$=".eyebrow"].sym-arm.sym-in::after { transform: scaleX(1); }
-
-/* --- the header shows where you are -----------------------------------
-   (.sym-navl is put on the six links by app.js; like every hook in this
-   section it is a class, so the browser only ever tries these rules on the
-   handful of elements that carry it.) */
-.sym-navl { position: relative; }
-.sym-navl[data-hv="hv2"]::after {
-  content: '';
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: 2px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: #8aa6ff;
-  transform: scaleX(0);
-  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
-}
-.sym-navl[data-hv="hv2"][aria-current]::after { transform: scaleX(1); }
-.sym-navl[data-hv="hv2"][aria-current] { color: #f6f6f9 !important; }
-/* the two links that are already pills fill in instead */
-.sym-navl[data-hv="hv0"][aria-current] {
-  background: rgba(91, 123, 255, .26) !important;
-  border-color: rgba(138, 166, 255, .7) !important;
-}
-.sym-navl[data-hv="hv1"][aria-current] {
-  background: rgba(255, 155, 74, .22) !important;
-  border-color: rgba(255, 155, 74, .7) !important;
-}
-
-/* --- the phone menu opens, it does not just appear ---------------------
-   (.sym-ml and its --i are set by app.js on the panel's links and buttons) */
-.sym-open { animation: symMenuIn .26s ease both; }
-.sym-open .sym-ml {
-  animation: symMenuLink .5s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(50ms + var(--i, 0) * 42ms);
-}
-@keyframes symMenuIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes symMenuLink {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* --- FAQ: the answer opens, it does not jump ---------------------------
-   Where the browser can animate to an automatic height the panel itself
-   grows and closes; everywhere the answer at least eases in. */
-.sym-faq[open] > p { animation: symFaqIn .45s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes symFaqIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@supports (interpolate-size: allow-keywords) {
-  .sym-faq { interpolate-size: allow-keywords; }
-  .sym-faq::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete;
-  }
-  .sym-faq[open]::details-content { block-size: auto; }
-}
-
-/* --- the hub wakes up: one system, its parts answering in turn --------- */
-.sym-in > [data-hub-core]::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(138, 166, 255, .65);
-  pointer-events: none;
-  opacity: 0;
-  animation: symCorePing 1.5s cubic-bezier(.16, 1, .3, 1) .35s 2 both;
-}
-@keyframes symCorePing {
-  0%   { transform: scale(1);          opacity: .8; }
-  100% { transform: scale(1.22, 1.9);  opacity: 0; }
-}
-.sym-arm .sym-chip { opacity: 0; }
-.sym-arm.sym-in .sym-chip {
-  animation: symChipWake 1s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(.5s + var(--i, 0) * 60ms);
-}
-@keyframes symChipWake {
-  0%   { opacity: 0; transform: translateY(8px) scale(.96); }
-  45%  { opacity: 1; border-color: rgba(138, 166, 255, .6); color: #f6f6f9; }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* --- process: each step lights as it comes up the screen --------------- */
-.sym-step-n {
-  position: relative;
-  transition: border-color .5s, background-color .5s, color .5s;
-}
-.sym-step:not(.sym-on) .sym-step-n {
-  border-color: rgba(255, 255, 255, .12) !important;
-  background: rgba(255, 255, 255, .03) !important;
-  color: #8f8fa3 !important;
-}
-.sym-step.sym-on .sym-step-n::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 50%;
-  border: 1px solid rgba(138, 166, 255, .6);
-  pointer-events: none;
-  animation: symRipple 1s cubic-bezier(.16, 1, .3, 1) .1s 1 both;
-}
-/* the connector under the number runs down to the next step */
-.sym-step-l { position: relative; }
-.sym-step-l::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #8aa6ff, rgba(138, 166, 255, .12));
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 1s cubic-bezier(.2, .7, .2, 1) .2s;
-}
-.sym-step.sym-on .sym-step-l::after { transform: scaleY(1); }
-
-/* --- comparison: the usual stack is crossed out, tool by tool ---------- */
-.sym-x {
-  position: relative;
-  transition: color .5s ease;
-  transition-delay: calc(.35s + var(--i, 0) * 85ms);
-}
-.sym-x::after {
-  content: '';
-  position: absolute;
-  left: -3px;
-  right: -3px;
-  top: 54%;
-  height: 1px;
-  background: #808092;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: calc(.35s + var(--i, 0) * 85ms);
-}
-.sym-on .sym-x::after { transform: scaleX(1); }
-.sym-on .sym-x { color: #808092 !important; }
-
-/* --- depth that follows the scroll --------------------------------------
-   Driven by the scroll position itself (a view timeline), so no script runs
-   and the compositor does the work: the character portraits settle from a
-   slightly closer framing as their card crosses the screen, and the ruled
-   fields drift a little against their sections. A browser without scroll
-   timelines shows both at rest. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 900px) {
-    [data-hv="hv9"] > div:first-child > img {
-      animation: symKen linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-    [data-gridfield] {
-      animation: symFieldDrift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-@keyframes symKen {
-  from { transform: scale(1.12) translate3d(0, -2.5%, 0); }
-  to   { transform: scale(1) translate3d(0, 2%, 0); }
-}
-@keyframes symFieldDrift {
-  from { transform: translate3d(0, -34px, 0); }
-  to   { transform: translate3d(0, 34px, 0); }
-}
-
-/* --- the language switch cross-fades (View Transitions) ---------------- */
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: .32s; }
-
-/* ============================================================
-   12. Labels, numbers and pictures, less like every other AI site
-
-   The small labels above each title were spaced capitals in a code font, often in a pill with a pulsing dot. They read
-   now as a plain line in sentence case, in the page's own font, with a short bar beside it: a margin note, not a tag.
-   Numbers lose their leading zero and their code or italic display font, and are set as plain figures. On a phone the
-   people pictures are shorter, so one card no longer fills the screen.
-   ============================================================ */
-/* Both spellings: a script that touches an element rewrites its style attribute with a space after each colon. */
-[style*="text-transform:uppercase"],
-[style*="text-transform: uppercase"] {
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  font-family: 'Inter', system-ui, sans-serif !important;
-}
-[data-i$=".eyebrow"] {
-  display: inline-block;
-  font-size: .95rem !important;
-  font-weight: 500;
-  line-height: 1.3;
-  color: #c4c8de !important;
-  padding-left: 12px;
-  border-left: 2px solid #5b7bff;
-}
-[data-i$=".eyebrow"]::after { display: none !important; }
-[data-i="as.eyebrow"] { border-left-color: #ff9b4a; color: #ffd2ad !important; }
-[data-i="hero.eyebrow"] { display: inline; padding-left: 0; border-left: 0; font-size: inherit !important; color: inherit !important; }
-[data-num] {
-  font-family: 'Inter', system-ui, sans-serif !important;
-  font-style: normal !important;
-  letter-spacing: 0 !important;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  font-size: max(.85rem, 1em) !important;
-}
-[data-num][data-slate-num] { font-size: clamp(3.2rem, 6vw, 4.8rem) !important; }
-[data-slate-num] {
-  background: none !important;
-  -webkit-text-fill-color: currentColor;
-  color: #f6f6f9 !important;
-  font-weight: 400;
-}
-
-/* On a phone a vault card puts its picture beside the text, as a tall narrow column: the whole head and shoulders stay
-   in view, where a short full-width band cut through the forehead and the chin. */
-@media (max-width: 700px) {
-  [data-persona-card] { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; }
-  [data-persona-media] { aspect-ratio: auto !important; height: 100%; min-height: 168px; }
-  [data-persona-media] img { object-position: 50% 22% !important; }
-  [data-persona-media] img[src*="persona-anna"] { object-position: 64% 22% !important; }
-  [data-persona-media] > div { display: none; }
-  [data-persona-card] > div:last-child { padding: 16px 16px 18px !important; }
-  [data-persona], [data-clip] { width: 136px !important; }
-  [data-clip-words] { font-size: .84rem; bottom: 22px; left: 8px; right: 8px; }
-}
-
-/* --- the slate plays by itself on a phone: the current rail fills over the step's time (app.js, initSlate) --- */
-@property --sym-fill {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-@keyframes symRailFill { from { --sym-fill: 0%; } to { --sym-fill: 100%; } }
-[data-slate-rail].sym-rail-run {
-  background: linear-gradient(90deg, #8aa6ff var(--sym-fill), rgba(255, 255, 255, 0.1) var(--sym-fill));
-  animation: symRailFill 4.8s linear forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  /* No sweep: the rail is simply lit for the step. */
-  [data-slate-rail].sym-rail-run { animation: none; background: #8aa6ff; }
-}
-
-/* --- the logo at the top left on a phone: 28px was too small to read the mark (the header keeps its room) --- */
-@media (max-width: 700px) {
-  [data-sym-nav] > a[aria-label="Symbiosis OS"] > img {
-    width: 38px !important;
-    height: 38px !important;
-  }
+:root{
+  --bg:oklch(.148 .018 277);--panel:oklch(.165 .026 274);--surface:oklch(.185 .028 274);--hover:oklch(.21 .03 274);
+  --line:oklch(1 0 0/.1);--line2:oklch(1 0 0/.17);--bright:oklch(.965 .011 275);--fg:oklch(.92 .014 275);--dim:oklch(.76 .024 274);
+  --primary:oklch(.64 .19 277);--fill:oklch(.55 .19 277);--fill2:oklch(.52 .125 245);--soft:oklch(.8 .09 277);
+  --cyan:oklch(.804 .146 219.5);--warm:oklch(.79 .13 62);--ok:oklch(.79 .14 165);
+  --sans:Manrope,system-ui,sans-serif;--head:Unbounded,Manrope,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+.label{font:400 13px/1.5 var(--mono);color:var(--cyan)}
+h2{font:500 clamp(1.45rem,3vw,2.35rem)/1.2 var(--head);letter-spacing:-.03em;color:var(--bright);text-wrap:balance}
+.lead{margin-top:16px;max-width:56ch;color:var(--dim);text-wrap:pretty}
+section{padding:clamp(56px,7.5vw,104px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:500;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,var(--fill),var(--fill2));transition:filter .15s,background-color .15s,border-color .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:none;border:1px solid oklch(.64 .15 265/.75);color:var(--bright)}
+.btn.ghost:hover{background:var(--hover);filter:none}
+.btn.small{min-height:40px;padding:0 16px;font-size:15px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* header: the same as on the app's public pages */
+header{position:sticky;top:0;z-index:20;background:oklch(.148 .018 277/.94);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{min-height:44px;display:flex;align-items:center;gap:10px;color:var(--bright);font-weight:500;text-decoration:none;white-space:nowrap}
+.by{margin-left:-16px;font-size:13px;font-weight:400;color:var(--dim)}
+header nav{display:flex;gap:22px;margin-left:14px;font-size:15px}
+header nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none;white-space:nowrap}
+header nav a:hover{color:var(--bright)}
+.btn.menu{display:none}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lang{display:flex}
+.lang button{min-width:40px;min-height:40px;padding:0 8px;border:0;background:none;border-radius:8px;font:400 13px var(--mono);color:var(--dim);cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--cyan)}
+.lang button:hover{background:var(--hover)}
+
+/* hero */
+.hero{padding:clamp(40px,5.2vw,76px) 0 clamp(56px,6vw,88px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 548px;gap:56px;align-items:center}
+h1{margin-top:18px;font:500 clamp(1.62rem,3.02vw,2.72rem)/1.17 var(--head);letter-spacing:-.035em;color:var(--bright)}
+h1 span{display:block}
+h1 .two{color:var(--soft)}
+h1 em{display:block;margin-top:.1em;font:italic 400 1.5em/1.12 var(--serif);letter-spacing:-.03em;color:var(--bright)}
+.hero .lead{margin-top:20px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hint{margin-top:14px;font-size:14px;color:var(--dim)}
+
+/* the video whose progress line goes on as the client's timeline */
+.join{--w:264px;--vh:469px;--bar:438px;position:relative;height:625px}
+.clip{position:absolute;left:0;top:0;width:var(--w);height:var(--vh);border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0a0b14}
+.clip img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.18);transform-origin:46% 20%}
+.clip::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,oklch(.148 .018 277/.35),transparent 22%,transparent 52%,oklch(.12 .02 277/.94))}
+.clip .tag{position:absolute;z-index:2;left:14px;top:12px;font:400 12px var(--mono);color:var(--fg)}
+.say{position:absolute;z-index:2;left:12px;right:26px;bottom:50px;text-align:center;font-weight:600;font-size:21px;line-height:1.45;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.say b{font-weight:inherit;padding:1px 7px 3px;border-radius:6px;background:var(--fill)}
+/* top and height: what fit() in app.js works out for the Bulgarian texts, so nothing moves when it runs */
+.card{position:absolute;left:240px;right:0;top:244px;padding:18px 18px 18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);z-index:3}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.who strong{display:block;font:500 17px/1.3 var(--head);letter-spacing:-.03em;color:var(--bright)}
+.who div span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--dim)}
+.stage{flex:none;padding:2px 9px;border-radius:6px;border:1px solid oklch(.79 .13 62/.45);background:oklch(.29 .06 62/.5);color:var(--warm);font-size:12.5px;line-height:1.6}
+.fit{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.fit i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--primary) 87%,var(--hover) 87%)}
+.fit b{font:400 15px var(--mono);color:var(--bright)}
+.events{position:relative;margin-top:16px}
+.events li{position:relative;padding:0 0 18px 24px}
+.events li:last-child{padding-bottom:0}
+.events .when{display:block;font:400 12px/1.5 var(--mono);color:var(--dim)}
+.events p{font-size:14.5px;line-height:1.45;color:var(--bright)}
+.events li::before{content:'';position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;background:var(--primary)}
+.events li::after{content:'';position:absolute;left:4px;top:14px;bottom:-5px;width:1px;background:linear-gradient(var(--primary),var(--cyan))}
+.events li:last-child::after{display:none}
+.events .seen::before,.events .next::before{background:var(--cyan)}
+.next p{padding:9px 12px;margin-top:5px;border-radius:8px;background:oklch(.804 .146 219.5/.1);color:var(--bright)}
+.bar{position:absolute;z-index:4;left:14px;top:var(--bar);width:calc(240px + 20px - 14px);height:3px;border-radius:3px;background:linear-gradient(90deg,oklch(1 0 0/.28) 226px,transparent 226px)}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--bright),var(--primary) 70%,var(--cyan));transform-origin:0 50%}
+@media (prefers-reduced-motion:no-preference){
+  .bar i{animation:run 3.4s cubic-bezier(.3,.1,.5,1) .2s backwards}
+  .e1{animation:in .4s .2s backwards}.seen{animation:in .4s 3.5s backwards}.e3{animation:in .4s 4s backwards}.next{animation:in .4s 4.5s backwards}
+}
+@keyframes run{from{transform:scaleX(0)}}
+@keyframes in{from{opacity:.16}}
+
+/* key numbers: one plain strip, as in the app */
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.numbers li{padding:22px 24px 20px;border-left:1px solid var(--line)}
+.numbers li:first-child{border-left:0}
+.numbers strong{display:block;font:400 2.2rem/1.1 var(--sans);letter-spacing:-.03em;color:var(--bright)}
+.numbers p{margin-top:10px;font-size:15px;line-height:1.5}
+.numbers a{display:inline-block;margin-top:0;padding:13px 0;font:400 12px/1.6 var(--mono);color:var(--dim);text-decoration-color:var(--line2);text-underline-offset:4px}
+
+/* one client, one line */
+.story{position:relative;margin-top:48px}
+.story::before,.story .drawn{content:'';position:absolute;left:41.5%;top:14px;bottom:0;width:1px;background:var(--line2)}
+.story .drawn{background:linear-gradient(var(--primary),var(--cyan));transform-origin:0 0;transform:scaleY(var(--p,1))}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,41.5%) minmax(0,1fr);padding-bottom:clamp(44px,5.4vw,76px)}
+.step:last-child{padding-bottom:0}
+.step>div{padding-right:56px}
+.step>figure{margin-left:56px}
+.step::before{content:'';position:absolute;left:calc(41.5% - 5px);top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--primary);z-index:2}
+.step.on::before{background:var(--cyan);border-color:var(--cyan)}
+.step .when{margin:0;font:400 13px/1.7 var(--mono);color:var(--cyan)}
+.step h3{margin-top:6px;font:500 clamp(1.1rem,1.7vw,1.32rem)/1.32 var(--head);letter-spacing:-.03em;color:var(--bright);text-wrap:balance}
+.step p:not(.when){margin-top:12px;color:var(--dim);max-width:40ch;text-wrap:pretty}
+.shot{border-radius:12px;border:1px solid var(--line2);background:var(--panel);overflow:hidden}
+.shot img,.bare img{width:100%}
+.bare img{border-radius:12px}
+.shot.pad{padding:18px 20px}
+
+.chat{display:grid;gap:10px;font-size:15px;line-height:1.5}
+.chat p{padding:11px 15px;border-radius:10px;background:var(--surface);border:1px solid var(--line);max-width:88%}
+.chat p.me{justify-self:end;background:var(--fill);border-color:transparent;color:#fff}
+
+.tiers{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiers div{padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;line-height:1.5;color:var(--dim)}
+.tiers div.pick{border-color:oklch(.64 .19 277/.6);background:oklch(.245 .078 276/.55)}
+.tiers b,.tiers span{display:block}.tiers b{font-weight:500;color:var(--bright)}
+.sign p{max-width:22ch}.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.sign svg{width:150px;height:46px;flex:none}
+.done{color:var(--ok)}
+
+.tasks li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.tasks li:first-child{border-top:0}
+.tasks i{flex:none;width:17px;height:17px;border-radius:5px;border:1.5px solid var(--dim)}
+.tasks .ok i{border-color:var(--ok);background:var(--ok);display:grid;place-items:center}
+.tasks .ok i::after{content:'';width:4px;height:8px;margin-top:-2px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tasks .due{margin-left:auto;font:400 12.5px var(--mono);color:var(--dim);white-space:nowrap}
+.cap{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
+.cap b{font-weight:500;color:var(--bright)}
+.cap span{white-space:nowrap}
+
+/* one screen in the morning */
+.screens{position:relative;margin-top:36px;padding:0 0 56px}
+.screens img{border:1px solid var(--line2)}
+.screens .wide{width:93%;border-radius:12px}
+.screens .phone{position:absolute;right:0;bottom:0;width:21.5%;border-radius:22px}
+
+/* faces */
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.face{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0a0b14}
+.face img{width:100%;height:100%;object-fit:cover}
+.face::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,oklch(.12 .02 277/.93))}
+.face .say{right:12px;bottom:78px;font-size:17px}
+.name span{display:block}.name{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;font-size:14px;line-height:1.5;color:var(--dim)}
+.name strong{display:block;font-weight:500;font-size:16px;color:var(--bright)}
+.note{margin-top:16px;font-size:14px;color:var(--dim)}
+
+.two-col{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:clamp(32px,5vw,72px);align-items:start}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,286px);gap:20px;align-items:start;margin-top:8px}
+.audit>div{padding-right:28px}
+.audit figure{margin-top:28px}
+
+/* everything inside: an index, not a wall of boxes */
+.index{margin-top:36px;border-top:1px solid var(--line)}
+.index>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.index dt{font:400 14px/1.8 var(--mono);color:var(--cyan)}
+.index dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:17px;color:var(--fg)}
+
+/* ten threads into one */
+.ten{display:grid;grid-template-columns:240px minmax(0,1fr) 332px;align-items:center;margin-top:36px}
+.ten li{height:40px;display:flex;align-items:center;font-size:16px;color:var(--dim)}
+.ten svg{width:100%;height:400px}
+.one{display:flex;align-items:center;gap:18px}
+.one strong{display:block;font:500 1.5rem/1.2 var(--head);letter-spacing:-.03em;color:var(--bright)}
+.one span{font-size:15px;color:var(--dim)}
+
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.kinds button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg);font:400 15px var(--sans);cursor:pointer}
+.kinds button:hover{background:var(--hover)}
+.kinds button[aria-pressed=true]{border-color:transparent;background:oklch(.804 .146 219.5/.14);color:var(--cyan)}
+.kind{display:none;margin-top:20px;max-width:64ch;min-height:5.2em;font-size:18px;text-wrap:pretty}
+
+.rows{margin-top:32px;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows .when{font:400 13px var(--mono);color:var(--cyan)}
+.rows b{font-weight:500;font-size:17px;color:var(--bright)}
+
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:60px;padding:14px 0;cursor:pointer;font-size:17px;font-weight:500;color:var(--bright);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--cyan);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 40px 20px 0;color:var(--dim);max-width:70ch}
+
+.kind.on{display:block}
+.end{text-align:center;padding-top:0}
+.end .thread{width:1px;height:120px;margin:0 auto 20px;background:linear-gradient(transparent,var(--primary),var(--cyan))}
+.end img{margin:0 auto}
+.end h2{margin-top:26px;font:italic 400 clamp(2.3rem,6vw,4.4rem)/1.1 var(--serif);letter-spacing:-.03em}
+.end .lead{margin:20px auto 0}.end .lead.small{margin-top:14px;font-size:14px}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer a:hover{color:var(--bright)}
+.note a,.hint a{display:inline-block;color:var(--bright);text-underline-offset:4px;text-decoration-color:var(--line2);padding:11px 0}
+.hint a{color:var(--dim)}
+
+.skip{position:absolute;left:16px;top:-80px;z-index:40;padding:10px 16px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:0}
+section.flush{padding-top:0}
+h2.narrow{max-width:24ch}
+.more{margin-top:28px}
+.narrow-shot{max-width:520px}.mid-shot{max-width:560px}
+.two-col .rows{margin-top:0}
+.questions{border-top:1px solid var(--line)}
+.panel{position:fixed;left:0;right:0;top:69px;bottom:0;overflow-y:auto;background:var(--bg)}
+.panel[hidden]{display:none}
+.panel .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:8px;padding-bottom:32px}
+.panel a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px}
+.panel a.btn{justify-content:center;margin:16px 0 8px;border-bottom:0;font-size:16px}
+.panel .lang{margin-top:16px}
+@media (min-width:1181px){.panel{display:none}}
+
+@media (max-width:1180px){header nav{display:none}.btn.menu{display:inline-flex}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.hero-copy{max-width:640px}.join{width:548px;max-width:100%}}
+@media (max-width:1180px){.audit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.audit>div{grid-column:1/-1;max-width:640px}}
+@media (max-width:820px){
+  .by,.login,.right .lang{display:none}
+  .audit{grid-template-columns:minmax(0,1fr)}.audit figure{margin-top:8px}.audit>div{padding:0 0 12px}
+  .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.numbers li:nth-child(3){border-left:0}.numbers li:nth-child(n+3){border-top:1px solid var(--line)}
+  .story::before,.story .drawn{left:5px}.step{grid-template-columns:minmax(0,1fr);padding-left:30px}.step::before{left:0}
+  .step>div{padding-right:0}.step>figure{margin-left:0;margin-top:20px}
+  .two-col{grid-template-columns:minmax(0,1fr)}
+  .faces{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*clamp(20px,4vw,44px));padding-right:20px;scrollbar-width:none}.face{scroll-snap-align:start}
+  .index>div{grid-template-columns:minmax(0,1fr);gap:6px}.index dd{gap:2px 18px;font-size:16px}
+  .ten{grid-template-columns:minmax(0,1fr)}.ten ul{display:flex;flex-wrap:wrap;gap:0 18px}.ten li{height:32px}.ten svg{display:none}.one{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+  .rows li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .screens{padding:0}.screens .wide{display:none}.screens .phone{position:static;width:100%;max-width:340px;margin:0 auto;border-radius:26px}
+}
+@media (max-width:560px){
+  .right .ask{display:none}
+  header .wrap{gap:10px}.btn.small{min-height:44px}
+  .cta .btn{flex:1 1 auto}
+  .hero .wrap{gap:32px}
+  .join{--w:148px;--vh:272px;--bar:246px;height:449px}
+  .clip .tag{font-size:11px;left:10px;top:9px}
+  .say{font-size:14px;left:6px;right:20px;bottom:38px}
+  .say b{padding:0 5px 2px}
+  .card{left:132px;top:104px;padding:13px 12px 13px 14px}
+  .who strong{font-size:14px}.who div span{font-size:12.5px}.stage{font-size:11.5px;padding:1px 7px}
+  .fit{display:none}
+  .events{margin-top:14px}.events li{padding:0 0 13px 19px}.events p{font-size:13.5px}.events time{font-size:11.5px}
+  .bar{width:calc(132px + 14px + 5px - 10px);left:10px;background:linear-gradient(90deg,oklch(1 0 0/.28) 122px,transparent 122px)}
+  .next p{padding:7px 9px}
+  .numbers li{padding:16px 14px 12px}.numbers strong{font-size:1.65rem}.numbers p{font-size:14px}
+  .tiers{grid-template-columns:minmax(0,1fr)}
+  .face .say{font-size:15px}
 }
