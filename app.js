@@ -245,10 +245,14 @@
 
   /* ---------- links shared before the page was redrawn ---------- */
 
-  var MOVED = { synema: 'faces', cinema: 'faces', aisearch: 'search', day: 'story', ai: 'story', platform: 'inside', features: 'inside',
+  var MOVED = { synema: 'faces', cinema: 'faces', aisearch: 'search', platform: 'ten', features: 'inside',
     more: 'inside', modules: 'inside', process: 'start', compare: 'ten' };
 
   function followOldAnchor() {
+    if (location.hash === '#ai') {
+      document.getElementById('ai').open = true;
+      return;
+    }
     var id = MOVED[location.hash.slice(1)];
     if (typeof id !== 'string') return;
     history.replaceState(history.state, '', '#' + id);

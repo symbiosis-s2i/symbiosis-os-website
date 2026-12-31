@@ -57,7 +57,7 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
 - **Motion happens once.** The hero plays for five seconds and stops; the line of the story follows the scroll. With reduced
   motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
 - **Links from before the redesign still work.** `MOVED` in `app.js` sends the old section names (`#synema`, `#features`,
-  `#compare` ...) to the new ones.
+  `#compare` ...) to the new ones. `#day` goes to the dashboard. `#ai` opens the answer about AI access.
 - **A dash never starts a line.** The space before " – " is a non-breaking one (U+00A0).
 - **The serif.** "Един организъм." and "Повече бизнес. Повече живот." are set in Playfair Display italic (`class="serif"`).
   The two `serif-*.woff2` files hold only the letters those texts need. A new text there needs its letters added to the
