@@ -254,7 +254,9 @@ window.I18N = {
     "st.s1.src": "BetterCloud, 2025",
     "st.s4.src": "InsideSales, 2007",
     "st.s4.src2": "Harvard Business Review, 2011",
-    "st.s5.src": "Qatalog и Cornell, 2021"
+    "st.s5.src": "Qatalog и Cornell, 2021",
+    "aria.bg": "BG, български",
+    "aria.en": "EN, English"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -505,6 +507,8 @@ window.I18N = {
     "st.s1.src": "BetterCloud, 2025",
     "st.s4.src": "InsideSales, 2007",
     "st.s4.src2": "Harvard Business Review, 2011",
-    "st.s5.src": "Qatalog and Cornell, 2021"
+    "st.s5.src": "Qatalog and Cornell, 2021",
+    "aria.bg": "BG, български",
+    "aria.en": "EN, English"
   }
 };

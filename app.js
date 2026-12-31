@@ -19,11 +19,14 @@
   };
 
   var lang = 'bg';
+  var requested = lang;
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var hasLanguages = !!(window.I18N && window.I18N.bg && window.I18N.en);
 
   // remember: false when the page picked the language itself (from the browser's language), so a guess is never
   // stored as if the visitor had chosen it. A click on BG or EN, or ?lang= in the address, is a choice.
   function swap(next, remember) {
-    var dict = window.I18N && window.I18N[next];
+    var dict = hasLanguages && window.I18N[next];
     lang = next;
     document.documentElement.lang = next;
 
@@ -31,7 +34,7 @@
       // textContent, not innerHTML: the dictionary is content, and none of these strings carry markup.
       each(document.querySelectorAll('[data-i]'), function (el) {
         var v = dict[el.getAttribute('data-i')];
-        if (typeof v === 'string') el.textContent = v;
+        if (typeof v === 'string' && el.textContent !== v) el.textContent = v;
       });
       // Alt texts, labels and the pictures of the app, which differ by language: "attribute:key" pairs.
       each(document.querySelectorAll('[data-ia]'), function (el) {
@@ -52,6 +55,13 @@
     set('meta[name="description"]', meta.desc);
     set('meta[property="og:title"]', meta.title);
     set('meta[property="og:description"]', meta.desc);
+    set('meta[property="og:locale"]', next === 'en' ? 'en_US' : 'bg_BG');
+    set('meta[property="og:locale:alternate"]', next === 'en' ? 'bg_BG' : 'en_US');
+    set('meta[property="og:image:alt"]', meta.title);
+    if (canonical) {
+      canonical.href = 'https://symbiosis.sell2inspire.agency/' + (next === 'en' ? '?lang=en' : '');
+      set('meta[property="og:url"]', canonical.href);
+    }
 
     // The structured data (index.html) repeats the questions and answers: they follow the language on the screen.
     var ld = document.querySelector('script[type="application/ld+json"]');
@@ -79,15 +89,21 @@
   }
 
   function choose(next) {
-    if (next === lang) return;
+    requested = next;
     // The address says which language is on the screen, so a link copied from here opens in the same one.
     try {
       var here = new URL(location.href);
       here.searchParams.set('lang', next);
       history.replaceState(history.state, '', here.href);
     } catch (e) { /* opened from a file, or an old browser */ }
-    var apply = function () { swap(next); fit(); };
-    if (!reduceMotion && document.startViewTransition) document.startViewTransition(apply);
+    // A second click may arrive before the first transition's update runs.
+    var apply = function () {
+      if (next !== requested) return;
+      swap(next);
+      fit();
+      if (!reduceMotion) draw();
+    };
+    if (next !== lang && !reduceMotion && document.startViewTransition) document.startViewTransition(apply);
     else apply();
   }
 
@@ -107,7 +123,10 @@
     panel.hidden = !open;
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
-    each(document.querySelectorAll('.skip, main, footer'), function (part) { part.inert = open; });
+    each(document.querySelectorAll('.skip, main, footer'), function (part) {
+      if ('inert' in part) part.inert = open;
+      else part.style.visibility = open ? 'hidden' : '';
+    });
     if (open) panel.querySelector('a').focus({ preventScroll: true });
     else if (!leaving) burger.focus({ preventScroll: true });
   }
@@ -179,7 +198,7 @@
 
   function followOldAnchor() {
     var id = MOVED[location.hash.slice(1)];
-    if (!id) return;
+    if (typeof id !== 'string') return;
     history.replaceState(history.state, '', '#' + id);
     document.getElementById(id).scrollIntoView();
   }
@@ -188,14 +207,10 @@
 
   // The opening language is decided by the script at the top of index.html (so the page never flashes the wrong one):
   // ?lang= in the address, then the visitor's last choice, then the browser's language.
-  var initial = window.__symLang;
-  if (initial !== 'en' && initial !== 'bg') {
-    initial = null;
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'en' || q === 'bg') initial = q;
-    else { try { initial = localStorage.getItem('sym-lang'); } catch (e) { /* private mode */ } }
-  }
-  if (initial === 'en') swap('en', !window.__symLangAuto);
+  var initial = hasLanguages && window.__symLang === 'en' ? 'en' : 'bg';
+  requested = initial;
+  if (!hasLanguages) each(document.querySelectorAll('.lang'), function (group) { group.hidden = true; });
+  swap(initial, hasLanguages && !window.__symLangAuto);
 
   // Text is in place: show the page.
   document.documentElement.classList.add('sym-ready');

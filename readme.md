@@ -52,7 +52,7 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
   chat, the signed offer and the task list are drawn in HTML. "Велур ООД" and Стоян Велев do not exist, and the section says
   so. When the app changes its look, take the screens again (1300 px wide for the widest, webp).
 - **Everything is there without JavaScript.** All eight industry texts, the links of the header and the finished hero show;
-  the `<noscript>` styles in the head do that.
+  the fallback styles in `styles.css` also cover a failed script download.
 - **Motion happens once.** The hero plays for five seconds and stops; the line of the story follows the scroll. With reduced
   motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
 - **Links from before the redesign still work.** `MOVED` in `app.js` sends the old section names (`#synema`, `#features`,

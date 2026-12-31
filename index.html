@@ -24,6 +24,7 @@
   canonical.rel = 'canonical';
   canonical.href = 'https://symbiosis.sell2inspire.agency/' + (lang === 'en' ? '?lang=en' : '');
   document.head.appendChild(canonical);
+  if (robot && lang) auto = true;
   if (!lang && robot) { lang = 'bg'; auto = true; }
   if (!lang) {
     try {
@@ -36,10 +37,10 @@
     lang = /^bg(-|$)/i.test(prefs[0] || '') ? 'bg' : 'en';
     auto = true;
   }
+  document.documentElement.classList.add('sym-boot');
   window.__symLang = lang;
   window.__symLangAuto = auto;
   if (lang === 'en') {
-    document.documentElement.lang = 'en';
     // Hidden until app.js has swapped the text; the style below shows the page anyway after 1.5s if it never does.
     document.documentElement.setAttribute('data-boot', 'en');
   }
@@ -69,7 +70,7 @@ html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s
 <meta property="og:image" content="https://symbiosis.sell2inspire.agency/assets/img/share-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Symbiosis OS: съдържание, което носи клиенти, и система, която затваря сделките">
+<meta property="og:image:alt" content="Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0b14">
 
@@ -189,14 +190,14 @@ html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s
  ]
 }
 </script>
-<noscript><style>.right .btn.menu,.kinds{display:none}header .wrap{flex-wrap:wrap}header nav{display:flex;flex-wrap:wrap}.kind{display:block}.right .lang{display:none}.right .btn:not(.menu){display:inline-flex}header{position:static}html{scroll-padding-top:16px}</style></noscript>
+
 </head>
 <body>
 <a class="skip" href="#top" data-i="a11y.skip">Към съдържанието</a>
 <header><div class="wrap"><a class="brand" href="#top"><img src="assets/img/symbiosis-mark.webp" alt="" width="28" height="28">Symbiosis OS</a><span class="by" data-i="n.by">от Sell 2 Inspire</span>
 <nav aria-label="Основно меню" data-ia="aria-label:aria.primary"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#faq" data-i="nav.faq">Въпроси</a></nav>
-<div class="right"><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" aria-pressed="true">BG</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="btn ghost small login" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><a class="btn small ask" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><button type="button" class="btn ghost small menu" aria-expanded="false" aria-controls="menu" data-i="aria.menu">Меню</button></div></div>
-<div id="menu" class="panel" hidden><div class="wrap"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#faq" data-i="nav.faq">Въпроси</a><a class="btn" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/try" target="_blank" rel="noopener" data-i="n.cta.demo">Разгледайте демото</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/paid" target="_blank" rel="noopener" data-i="nav.trial">Платен пробен период</a><a class="" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" aria-pressed="true">BG</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header>
+<div class="right"><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-pressed="true">BG</button><button type="button" data-lang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en" aria-pressed="false">EN</button></div><a class="btn ghost small login" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><a class="btn small ask" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><button type="button" class="btn ghost small menu" aria-expanded="false" aria-controls="menu" data-i="aria.menu">Меню</button></div></div>
+<div id="menu" class="panel" hidden><div class="wrap"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#faq" data-i="nav.faq">Въпроси</a><a class="btn" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/try" target="_blank" rel="noopener" data-i="n.cta.demo">Разгледайте демото</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/paid" target="_blank" rel="noopener" data-i="nav.trial">Платен пробен период</a><a class="" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-pressed="true">BG</button><button type="button" data-lang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en" aria-pressed="false">EN</button></div></div></div></header>
 <main id="top" tabindex="-1">
 
 <section class="hero"><div class="wrap"><div class="hero-copy">
@@ -311,5 +312,11 @@ html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s
 <nav class="links" aria-label="Правна информация" data-ia="aria-label:aria.legal"><a href="mailto:office@sell2inspire.agency">office@sell2inspire.agency</a><a class="" href="https://symbiosis-os.sell2inspire.agency/privacy" target="_blank" rel="noopener" data-i="foot.privacy">Поверителност</a><a class="" href="https://symbiosis-os.sell2inspire.agency/terms" target="_blank" rel="noopener" data-i="foot.terms">Условия</a><a class="" href="https://symbiosis-os.sell2inspire.agency/dpa" target="_blank" rel="noopener" data-i="foot.dpa">Обработка на данни</a><a class="" href="https://symbiosis-os.sell2inspire.agency/dmca" target="_blank" rel="noopener" data-i="foot.report">Сигнал за съдържание</a></nav></div></footer>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script>
+if (!document.documentElement.classList.contains('sym-ready')) {
+  document.documentElement.classList.remove('sym-boot');
+  document.documentElement.removeAttribute('data-boot');
+}
+</script>
 </body>
 </html>
