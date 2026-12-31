@@ -23,12 +23,12 @@
 
   var META = {
     bg: {
-      title: 'Symbiosis OS - AI платформа за бизнес растеж | 90+ AI модела в едно | Sell 2 Inspire',
-      desc: 'Symbiosis OS обединява AI видео създаване (Synema), кампанийни страници с AI търсене, продажби, клиенти, оферти и проекти в една система. Над 90 AI модела без отделни абонаменти.'
+      title: 'Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire',
+      desc: 'Видео с AI, кампанийни страници, клиенти, оферти, проекти и финанси в една система. Водещите AI модели са вградени, без отделни абонаменти.'
     },
     en: {
-      title: 'Symbiosis OS - the AI platform for business growth | 90+ AI models in one | Sell 2 Inspire',
-      desc: 'Symbiosis OS brings AI video production (Synema), AI-search campaign pages, sales, clients, proposals and projects into one system. 90+ AI models, no extra subscriptions.'
+      title: 'Symbiosis OS - AI platform for video, sales and clients | Sell 2 Inspire',
+      desc: 'AI video, campaign pages, clients, proposals, projects and finances in one system. The leading AI models are built in, with no separate subscriptions.'
     }
   };
 
@@ -72,13 +72,29 @@
       if (ogd) ogd.setAttribute('content', meta.desc);
     }
 
+    // The structured data (index.html) repeats the questions and answers: they follow the language on the screen.
+    var ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld && dict && meta) {
+      try {
+        var data = JSON.parse(ld.textContent);
+        data['@graph'].forEach(function (part) {
+          if (part['@type'] === 'SoftwareApplication') part.description = meta.desc;
+          if (part['@type'] === 'FAQPage') part.mainEntity.forEach(function (question, i) {
+            question.name = dict['faq.q' + (i + 1)];
+            question.acceptedAnswer.text = dict['faq.a' + (i + 1)];
+          });
+        });
+        ld.textContent = JSON.stringify(data);
+      } catch (e) { /* a page without readable structured data still works */ }
+    }
+
     if (refreshSlate) refreshSlate();
 
     root.querySelectorAll('[data-sym-lang]').forEach(function (b) {
       var on = b.getAttribute('data-sym-lang') === next;
       b.style.background = on ? '#f6f6f9' : 'transparent';
-      b.style.color = on ? '#08080a' : '#88889a';
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.style.color = on ? '#08080a' : '#a9a9ba';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     if (remember !== false) {
@@ -92,20 +108,27 @@
   var burger = root.querySelector('[data-act="toggleMenu"]');
   var menuOpen = false;
 
-  function setMenu(open) {
-    if (!menu) return;
+  // The panel covers the whole screen, so it is a dialog: focus goes into it, the page behind it is out of reach
+  // while it is open, and focus goes back to the button that opened it - unless a link in it leads on into the page.
+  function setMenu(open, leaving) {
+    if (!menu || open === menuOpen) return;
     menuOpen = open;
     menu.style.display = open ? 'flex' : 'none';
     // styles.css fades the panel in and brings its links up one after the other
     menu.classList.toggle('sym-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
     if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    [document.querySelector('.skip')].concat(Array.prototype.slice.call(root.children)).forEach(function (part) {
+      if (part && part !== menu) part.inert = open;
+    });
+    var close = menu.querySelector('button[data-act="toggleMenu"]');
+    if (open && close) close.focus({ preventScroll: true });
+    else if (!open && burger && !leaving) burger.focus({ preventScroll: true });
   }
 
   function toggleMenu() { setMenu(!menuOpen); }
 
   if (menu) {
-    menu.setAttribute('aria-hidden', 'true');
     // the order the panel's links and buttons arrive in when it opens (styles.css)
     var menuNav = menu.querySelector('nav');
     if (menuNav) {
@@ -119,21 +142,18 @@
     // Any link inside the panel is a navigation; the panel should not
     // stay over the destination.
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
+      if (e.target.closest('a')) setMenu(false, true);
     });
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menuOpen) {
-      setMenu(false);
-      if (burger) burger.focus();
-    }
+    if (e.key === 'Escape' && menuOpen) setMenu(false);
   });
 
   // The panel is fixed and full-bleed; leaving it open across the
   // breakpoint hides a desktop header behind it.
   var wide = window.matchMedia('(min-width: 1180px)');
-  var onWide = function (m) { if (m.matches && menuOpen) setMenu(false); };
+  var onWide = function (m) { if (m.matches && menuOpen) setMenu(false, true); };
   if (wide.addEventListener) wide.addEventListener('change', onWide);
   else wide.addListener(onWide);
 
@@ -143,6 +163,12 @@
   // (View Transitions); everywhere else, and with reduced motion, the text simply changes.
   function choose(next) {
     if (next === lang) return;
+    // The address says which language is on the screen, so a link copied from here opens in the same one.
+    try {
+      var here = new URL(location.href);
+      here.searchParams.set('lang', next);
+      history.replaceState(history.state, '', here.href);
+    } catch (e) { /* opened from a file, or an old browser */ }
     if (!reduceMotion && document.startViewTransition) document.startViewTransition(function () { swap(next); });
     else swap(next);
   }
@@ -345,7 +371,7 @@
 
     var paint = function (el, value) {
       var num = el.querySelector('[data-dial-num]');
-      var deg = (value / 100) * 360;
+      var deg = (value / (parseInt(el.getAttribute('data-dial-max') || '100', 10) || 100)) * 360;
       el.style.background =
         'conic-gradient(#ff9b4a 0deg,#7a4dff ' + deg + 'deg,rgba(255,255,255,0.07) ' + deg + 'deg)';
       if (num) num.textContent = String(Math.round(value));
@@ -407,7 +433,7 @@
           var p = Math.min(1, (now - start) / 1400);
           paint(el, target * (1 - Math.pow(1 - p, 3)));
           if (p < 1) requestAnimationFrame(step);
-          else if (target === 94) shockwave(el);
+          else shockwave(el);
         };
         requestAnimationFrame(step);
       });
@@ -452,11 +478,11 @@
       var size = Math.min(24, Math.max(11, 11 * 600 / w));
       if (size <= 11.01) {
         g.setAttribute('font-size', '11');
-        texts.forEach(function (t) { t.setAttribute('y', '158'); });
-        svg.setAttribute('viewBox', '0 0 600 163');
+        texts.forEach(function (t) { t.setAttribute('y', '167'); });
+        svg.setAttribute('viewBox', '0 0 600 172');
         return;
       }
-      var baseline = Math.round(150 + size + 4);
+      var baseline = Math.round(150 + size + 6);
       g.setAttribute('font-size', size.toFixed(1));
       texts.forEach(function (t) { t.setAttribute('y', String(baseline)); });
       // room under the baseline for letters that dip below it (р, у)
@@ -595,7 +621,7 @@
       }, STEP_MS);
     };
     var updatePlay = function () {
-      var should = narrow.matches && cardSeen && !document.hidden;
+      var should = narrow.matches && cardSeen && !document.hidden && !still && !reduceMotion;
       if (should === playing) return;
       playing = should;
       if (playing) {
@@ -617,6 +643,7 @@
       updatePlay();
     }, { threshold: 0.5 }).observe(card);
     document.addEventListener('visibilitychange', updatePlay);
+    onStill.push(updatePlay);
     if (narrow.addEventListener) narrow.addEventListener('change', updatePlay);
     else if (narrow.addListener) narrow.addListener(updatePlay);
 
@@ -755,14 +782,12 @@
      One rect read per move, one style write per frame. The transition
      stays on while the values stream, so the card is always easing
      toward the cursor rather than snapped to it - the lag is the
-     weight. Only the portrait cards tilt; the placeholder frames have
-     their own hover life in styles.css. */
+     weight. The portraits and the video frames both tilt. */
 
   function initTilt() {
     if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
     root.querySelectorAll('[data-sym-strip]').forEach(function (strip) {
-      Array.prototype.slice.call(strip.children).forEach(function (card) {
-        if (!card.querySelector('img')) return;
+      Array.prototype.slice.call(strip.querySelectorAll('[data-persona], [data-clip]')).forEach(function (card) {
         var raf = 0, rx = 0, ry = 0, on = false;
         var apply = function () {
           raf = 0;
@@ -901,7 +926,7 @@
     if (reduceMotion || !('IntersectionObserver' in window)) return;
     var items = [];
     // the AI-search audit, then the ticks of the Symbiosis OS card in the comparison
-    [['as.c1', 'as.c2', 'as.c3', 'as.c4', 'as.c5'],
+    [['as.c1', 'as.c2', 'as.c3', 'as.c4', 'as.c5', 'as.c6', 'as.c7'],
      ['cmp.d2.l1', 'cmp.d2.l2', 'cmp.d2.l3', 'cmp.d2.l4', 'cmp.d2.l5', 'cmp.d2.l6', 'cmp.d2.l7', 'cmp.d2.l8']
     ].forEach(function (group) {
       var n = 0;
@@ -1023,7 +1048,7 @@
     }
     var field = root.querySelector('#aisearch [data-gridfield]');
     if (field) hosts.push(field);
-    // The two marquee belts and the three "live" dots loop for as long as
+    // The two marquee belts and the "live" dots loop for as long as
     // the page is open. Each dot is a box-shadow animation - a style pass
     // and a repaint on every frame - and they were running at the bottom of
     // the page while the reader was at the top.
@@ -1036,6 +1061,28 @@
       });
     }, { rootMargin: '80px 0px' });
     hosts.forEach(function (h) { obs.observe(h); });
+  }
+
+  /* ---------- everything that moves by itself can be stopped ----------
+     The belt under the headline, the running line below it and the slate that plays through its steps on a phone never
+     end. Somebody who finds that hard to read past gets one button that stops all of it (WCAG 2.2.2). Without JavaScript
+     the button is not there, and with reduced motion asked for nothing moves in the first place. */
+
+  var still = false;
+  var onStill = [];
+
+  function initStill() {
+    var button = root.querySelector('[data-sym-still]');
+    if (!button || reduceMotion) return;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      still = !still;
+      document.documentElement.classList.toggle('sym-still', still);
+      button.setAttribute('data-i', still ? 'motion.play' : 'motion.pause');
+      var dict = window.I18N && window.I18N[lang];
+      if (dict) button.textContent = dict[button.getAttribute('data-i')];
+      onStill.forEach(function (fn) { fn(); });
+    });
   }
 
   /* ---------- boot ---------- */
@@ -1057,6 +1104,7 @@
   initSlate();
   initChartLabels();
   initFaq();
+  initStill();
 
   // The Synema section was #cinema before the module was renamed. Links shared with the old name still land on it,
   // whether the page opens with one or a link on it changes the address.

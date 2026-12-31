@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://symbiosis.sell2inspire.agency/sitemap.xml
