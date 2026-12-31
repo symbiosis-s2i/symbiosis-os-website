@@ -47,7 +47,8 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
   a flat ground, hairlines, one filled button style, sentence case, weights 400 and 500, nothing below 11px. No glow, no
   gradient text, no emoji, no decorative icons.
 - **The hero is one picture.** The progress line of the video ends exactly at the dot "Гледано докрай" in the client's card.
-  `fit()` in `app.js` places the card; `--bar` in `styles.css` is the height of the line. Change one, look at the other.
+  The first CSS grid row holds the portrait and the top of the record. The progress line and watched dot share
+  its bottom edge, including without JavaScript. Check the join at 320px if you adjust the card or its dots.
 - **The screens are real, the client is made up.** `assets/img/app/` are photographs of the app's demo with sample data; the
   chat, the signed offer and the task list are drawn in HTML. "Велур ООД" and Стоян Велев do not exist, and the section says
   so. When the app changes its look, take the screens again (1300 px wide for the widest, webp).

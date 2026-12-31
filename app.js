@@ -100,7 +100,6 @@
     var apply = function () {
       if (next !== requested) return;
       swap(next);
-      fit();
       if (!reduceMotion) draw();
     };
     if (next !== lang && !reduceMotion && document.startViewTransition) document.startViewTransition(apply);
@@ -139,21 +138,6 @@
   var onWide = function (m) { if (m.matches) setMenu(false, true); };
   if (wide.addEventListener) wide.addEventListener('change', onWide);
   else wide.addListener(onWide);
-
-  /* ---------- the video whose progress line ends at "watched" ---------- */
-
-  var join = document.querySelector('.join');
-  var card = join.querySelector('.card');
-  var seen = join.querySelector('.seen');
-
-  // Places the client's card so that the dot of "watched to the end" sits on the end of the video's progress line.
-  function fit() {
-    var line = parseFloat(getComputedStyle(join).getPropertyValue('--bar'));
-    var offset = 0;
-    for (var el = seen; el && el !== card; el = el.offsetParent) offset += el.offsetTop;
-    card.style.top = Math.max(0, line - offset - 9) + 'px';
-    join.style.height = Math.max(join.querySelector('.clip').offsetHeight, card.offsetTop + card.offsetHeight) + 'px';
-  }
 
   /* ---------- the line of the story ---------- */
 
@@ -287,7 +271,5 @@
   followOldAnchor();
   window.addEventListener('hashchange', followOldAnchor);
   if (!reduceMotion) draw();
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  window.addEventListener('resize', fit);
+  if (!reduceMotion && document.fonts) document.fonts.ready.then(draw);
 })();
