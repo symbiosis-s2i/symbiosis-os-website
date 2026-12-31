@@ -64,3 +64,5 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
 - **Numbers from research carry their source.** Each figure in the strip under the hero links to where it comes from. A
   figure without a source that can be opened does not go on the page.
 - **A changed file in `assets/` gets a new name.** Browsers keep the old one for a day (`_headers`).
+- **Phone controls.** Below 740px the names select the portraits, and the industry chooser expands the same list of
+  buttons the desktop uses. Without JavaScript each industry has its own heading above the text. Keep the keys in sync.

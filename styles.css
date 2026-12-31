@@ -103,7 +103,7 @@ h1 em{display:block;margin-top:.1em;font:italic 400 1.5em/1.12 var(--serif);lett
 .clip::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,18,.35),transparent 22%,transparent 52%,rgba(4,5,13,.94))}
 .clip .tag{position:absolute;z-index:2;left:14px;top:12px;font:400 12px var(--mono);color:var(--fg)}
 .say{position:absolute;z-index:2;left:12px;right:26px;bottom:50px;text-align:center;font-weight:500;font-size:21px;line-height:1.45;letter-spacing:-.01em;color:#fff;text-wrap:balance}
-.say b{font-weight:inherit;padding:1px 7px 3px;border-radius:6px;background:var(--fill)}
+.say b{white-space:nowrap;font-weight:inherit;padding:1px 7px 3px;border-radius:6px;background:var(--fill)}
 /* top and height: what fit() in app.js works out for the Bulgarian texts, so nothing moves when it runs */
 .card{position:absolute;left:240px;right:0;top:244px;padding:18px 18px 18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);z-index:3}
 .who{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -188,9 +188,9 @@ h1 em{display:block;margin-top:.1em;font:italic 400 1.5em/1.12 var(--serif);lett
 
 /* faces */
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.face{position:relative;aspect-ratio:4/5;min-height:278px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0a0b14}
+.face{position:relative;aspect-ratio:4/5;min-height:316px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0a0b14}
 .face img{width:100%;height:100%;object-fit:cover}
-.face::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(4,5,13,.83) 76%,rgba(4,5,13,.96))}
+.face::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(4,5,13,.76) 61%,rgba(4,5,13,.96))}
 .face .say{position:relative;left:auto;right:auto;bottom:auto;margin:0 12px 12px;font-size:17px}
 .face{display:flex;flex-direction:column;justify-content:flex-end}
 .face img{position:absolute;inset:0}
@@ -217,10 +217,12 @@ h1 em{display:block;margin-top:.1em;font:italic 400 1.5em/1.12 var(--serif);lett
 .one strong{display:block;font:500 1.5rem/1.2 var(--head);letter-spacing:-.03em;color:var(--bright)}
 .one span{font-size:15px;color:var(--dim)}
 
+.face-nav,.kind-toggle,.sym-boot .kind-texts h3{display:none}
+.kind-texts h3{margin-top:24px;color:var(--cyan);font:500 17px var(--sans)}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.kinds button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg);font:400 15px var(--sans);cursor:pointer}
-.kinds button:hover{background:var(--hover)}
-.kinds button[aria-pressed=true]{border-color:transparent;background:rgba(0,212,255,.14);color:var(--cyan)}
+:is(.kinds,.face-nav) button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg);font:400 15px var(--sans);cursor:pointer}
+:is(.kinds,.face-nav) button:hover{background:var(--hover)}
+:is(.kinds,.face-nav) button[aria-pressed=true]{border-color:transparent;background:rgba(0,212,255,.14);color:var(--cyan)}
 .kind{display:none;margin-top:20px;max-width:64ch;min-height:5.2em;font-size:18px;text-wrap:pretty}
 
 .rows{margin-top:32px;border-top:1px solid var(--line)}
@@ -256,7 +258,6 @@ footer a:hover{color:var(--bright)}
 main:focus{outline:0}
 section.flush{padding-top:0}
 h2.narrow{max-width:24ch}
-.more{margin-top:28px}
 .narrow-shot{max-width:520px}.mid-shot{max-width:560px}
 .two-col .rows{margin-top:0}
 .questions{border-top:1px solid var(--line)}
@@ -277,11 +278,24 @@ h2.narrow{max-width:24ch}
   .story::before,.story .drawn{left:5px}.step{grid-template-columns:minmax(0,1fr);padding-left:30px}.step::before{left:0}
   .step>div{padding-right:0}.step>figure{margin-left:0;margin-top:20px}
   .two-col{grid-template-columns:minmax(0,1fr)}
-  .faces{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*clamp(20px,4vw,44px));padding-right:20px;scrollbar-width:none}.face{scroll-snap-align:start}
   .index>div{grid-template-columns:minmax(0,1fr);gap:6px}.index dd{gap:2px 18px;font-size:16px}
   .ten{grid-template-columns:minmax(0,1fr)}.ten ul{display:flex;flex-wrap:wrap;gap:0 18px}.ten li{height:32px}.ten svg{display:none}.one{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
   .rows li{grid-template-columns:minmax(0,1fr);gap:2px}
   .screens{padding:0}.screens .wide{display:none}.screens .phone{position:static;width:100%;max-width:340px;margin:0 auto;border-radius:26px}
+}
+@media (max-width:739px){
+  .faces{grid-template-columns:repeat(3,min(81%,440px));overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -20px 0 0;padding-right:20px;scrollbar-width:thin}
+  .face{scroll-snap-align:start}
+  .sym-ready .face-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+  .face-nav button{flex:1;padding:0 6px}
+  .sym-ready .kind-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;margin-top:24px;padding:12px 16px;background:var(--panel);color:var(--bright);text-align:left;font:500 16px/1.5 var(--sans);border:1px solid var(--line2);border-radius:8px;cursor:pointer}
+  .kind-toggle span:first-child{color:var(--cyan);font:400 12px/1.5 var(--mono)}
+  .kind-toggle span:last-child{grid-row:2}
+  .kind-toggle::after{content:'';grid-area:1/2/3/3;width:10px;height:10px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .kind-toggle[aria-expanded=true]::after{transform:rotate(-135deg)}
+  .kind-toggle[aria-expanded=false]+.kinds{display:none}
+  .kinds{margin-top:10px;display:grid;gap:4px}
+  .kinds button{text-align:left;padding-block:6px}
 }
 @media (max-width:560px){
   .right .ask{display:none}
@@ -302,6 +316,7 @@ h2.narrow{max-width:24ch}
   .numbers li{padding:16px 14px 12px}.numbers strong{font-size:1.65rem}.numbers p{font-size:14px}
   .tiers{grid-template-columns:minmax(0,1fr)}
   .face .say{font-size:15px}
+  .face{min-height:292px}
 }
 @media (max-width:359px){
   .join{--w:132px}

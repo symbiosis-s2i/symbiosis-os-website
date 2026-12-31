@@ -180,14 +180,57 @@
     window.addEventListener('resize', later);
   }
 
-  /* ---------- industries: one text at a time ---------- */
+  /* ---------- portraits: names also work without a swipe ---------- */
 
-  var kinds = document.querySelectorAll('.kinds button');
+  var faces = document.querySelector('.faces');
+  var names = document.querySelectorAll('.face-nav button');
+  each(names, function (button, i) {
+    button.addEventListener('click', function () {
+      var distance = faces.children[i].getBoundingClientRect().left - faces.getBoundingClientRect().left;
+      faces.scrollLeft += distance;
+    });
+  });
+  function markFace() {
+    var left = faces.getBoundingClientRect().left;
+    var nearest = 0, distance = Infinity;
+    each(faces.children, function (face, i) {
+      var gap = Math.abs(face.getBoundingClientRect().left - left);
+      if (gap < distance) { distance = gap; nearest = i; }
+    });
+    if (faces.scrollLeft > 0 && faces.scrollLeft + faces.clientWidth >= faces.scrollWidth - 1) {
+      nearest = names.length - 1;
+    }
+    each(names, function (button, i) {
+      button.setAttribute('aria-pressed', i === nearest ? 'true' : 'false');
+    });
+  }
+  faces.addEventListener('scroll', markFace, { passive: true });
+  window.addEventListener('resize', markFace);
+
+  /* ---------- industries: one set of choices, collapsed on a phone ---------- */
+
+  var toggle = document.querySelector('.kind-toggle');
+  var list = document.querySelector('.kinds');
+  var kinds = list.querySelectorAll('button');
+  function closeChoices() {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  }
+  toggle.addEventListener('click', function () {
+    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
+  list.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.offsetWidth) closeChoices();
+  });
   each(kinds, function (button) {
     button.addEventListener('click', function () {
       var kind = button.getAttribute('data-kind');
       each(kinds, function (other) { other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
       each(document.querySelectorAll('.kind'), function (text) { text.classList.toggle('on', text.getAttribute('data-kind') === kind); });
+      var label = toggle.lastElementChild;
+      label.setAttribute('data-i', button.getAttribute('data-i'));
+      label.textContent = button.textContent;
+      if (toggle.offsetWidth) closeChoices();
     });
   });
 

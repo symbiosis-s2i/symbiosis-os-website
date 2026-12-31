@@ -256,7 +256,8 @@ window.I18N = {
     "st.s4.src2": "Harvard Business Review, 2011",
     "st.s5.src": "Qatalog и Cornell, 2021",
     "aria.bg": "BG, български",
-    "aria.en": "EN, English"
+    "aria.en": "EN, English",
+    "ind.choose": "Изберете индустрия"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -509,6 +510,7 @@ window.I18N = {
     "st.s4.src2": "Harvard Business Review, 2011",
     "st.s5.src": "Qatalog and Cornell, 2021",
     "aria.bg": "BG, български",
-    "aria.en": "EN, English"
+    "aria.en": "EN, English",
+    "ind.choose": "Choose an industry"
   }
 };
