@@ -52,6 +52,8 @@ if (head(/<meta name="description" content="([^"]*)"/) !== META.bg.desc) say('th
 if (head(/<meta property="og:title" content="([^"]*)"/) !== META.bg.title) say('og:title is not META.bg.title in app.js');
 if (head(/<meta property="og:description" content="([^"]*)"/) !== META.bg.desc) say('og:description is not META.bg.desc in app.js');
 const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const product = data['@graph'].find((part) => part['@type'] === 'SoftwareApplication');
+if (product?.description !== META.bg.desc) say('the structured product description differs from the page');
 const questions = data['@graph'].find((part) => part['@type'] === 'FAQPage').mainEntity;
 const asked = Object.keys(bg).filter((key) => /^faq\.q\d+$/.test(key));
 if (questions.length !== asked.length) say(`the structured data has ${questions.length} questions, the page has ${asked.length}`);
@@ -60,12 +62,35 @@ questions.forEach((question, i) => {
 });
 
 // 4. what the page points at is there
-const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+const ids = new Set();
+for (const [, id] of page.matchAll(/\sid="([^"]+)"/g)) {
+  if (ids.has(id)) say(`#${id}: duplicate id`);
+  ids.add(id);
+}
+for (const [, id] of page.matchAll(/aria-controls="([^"]+)"/g)) {
+  if (!ids.has(id)) say(`#${id}: missing target for aria-controls`);
+}
+for (const [, file] of read('404.html').matchAll(/(?:src="|href="|url\(')\/(assets\/[^'"]+)/g)) {
+  if (!existsSync(join(root, file))) say(`404.html: missing ${file}`);
+}
 for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) if (!ids.has(id)) say(`#${id}: a link leads to a section that is not there`);
 // The pictures of the app differ by language: their paths are texts of i18n.js.
 const pictures = [...Object.values(bg), ...Object.values(en)].filter((text) => String(text).startsWith('assets/'));
 const files = [...[...page.matchAll(/(?:src|srcset|href)="([^"#?:]+)"/g), ...css.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]), ...pictures];
 for (const file of new Set(files)) if (!file.startsWith('data:') && !existsSync(join(root, file))) say(`${file}: the file is not there`);
+
+// All the alternatives of a screen, including its no-script link, belong to the same language.
+for (const [language, texts] of Object.entries(box.I18N)) {
+  for (const [key, value] of Object.entries(texts)) {
+    if (value.startsWith('assets/img/app/') && !value.endsWith(`-${language}.webp`)) {
+      say(`${key}: wrong screenshot language for ${language}`);
+    }
+  }
+}
+for (const [, link, contents] of page.matchAll(/<a class="zoom[^"]*"[^>]+data-ia="href:([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+  const image = contents.match(/<img [^>]+data-ia="[^"]*?src:([^ "]+)/)?.[1];
+  if (link !== image) say(`${link}: full-size link does not match the screen (${image})`);
+}
 
 // 5. the serif files hold only the letters in their ranges (styles.css)
 const ranges = [...css.matchAll(/font-family: 'Playfair Display';[\s\S]*?unicode-range: ([^;]+);/g)].flatMap((m) => m[1].split(','))
