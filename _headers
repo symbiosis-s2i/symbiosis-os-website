@@ -1,0 +1,10 @@
+# Read by Netlify only. Another server needs the same lines in its own settings.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'
+
+# Fonts and pictures: a day without asking the server again. A changed file gets a new name.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

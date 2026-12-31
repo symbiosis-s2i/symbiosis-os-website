@@ -65,25 +65,25 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-/* One line of the hero, in two languages. Subset to those glyphs alone -
-   Instrument Serif, which the design named, carries no Cyrillic at all,
-   so that line was silently falling through to whatever serif the
-   visitor's OS happened to ship. */
+/* Three things are set in the serif italic: the last line of the hero, the big statement in the middle of the page and the
+   step number of the slate. The two files hold only the letters these need, in both languages, at the one weight in use.
+   A letter that is not in the ranges below falls back to Georgia and the word ends up in two fonts, so a new text here needs
+   its letters added to the files (readme.md, "The serif"). scripts/check.mjs looks for that. */
 @font-face {
   font-family: 'Playfair Display';
   font-style: italic;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
   src: url('assets/fonts/serif-lat.woff2') format('woff2');
-  unicode-range: U+0000-00FF;
+  unicode-range: U+0020, U+002E, U+0030-0039, U+004D, U+004F, U+0061-0062, U+0065-0067, U+0069, U+006C-006F, U+0072-0073, U+0075;
 }
 @font-face {
   font-family: 'Playfair Display';
   font-style: italic;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
   src: url('assets/fonts/serif-cyr.woff2') format('woff2');
-  unicode-range: U+0400-045F;
+  unicode-range: U+0415, U+041F, U+0430-0438, U+043C-043E, U+0440-0442, U+0447, U+044A;
 }
 
 @font-face {
@@ -233,10 +233,16 @@ summary::-webkit-details-marker { display: none; }
   [data-mob="hide"] { display: none !important; }
   [data-mob="only"] { display: flex !important; }
 }
-/* The header's demo button needs the room of a wide window (the Bulgarian header is the longest); below that the
-   hero's button and the phone menu carry it. */
-@media (max-width: 1399.98px) {
-  [data-wide="only"] { display: none !important; }
+/* The header is one line, in both languages. The Bulgarian one is the longer: with its links and two buttons it needs
+   1,100px, with the "try the platform" button 1,305px, with the maker's pill 1,455px. What does not fit is left out and
+   never wrapped: the button is in the hero and in the phone menu, and the maker is named at the top of the hero. */
+[data-sym-nav] a,
+[data-sym-nav] span { white-space: nowrap; }
+@media (max-width: 1499.98px) {
+  [data-wide="maker"] { display: none !important; }
+}
+@media (max-width: 1339.98px) {
+  [data-wide="try"] { display: none !important; }
 }
 @media (min-width: 1180px) {
   [data-mob="only"] { display: none !important; }
@@ -265,6 +271,16 @@ summary::-webkit-details-marker { display: none; }
   [data-sym-nav] a[data-hv="hv5"] { display: none; }
 }
 
+/* The narrowest phones, and a page enlarged to 400%: the row was wider than the screen and the menu button stood
+   outside it. The gaps close first, then the name gives way and the mark stays. */
+@media (max-width: 359.98px) {
+  [data-sym-nav] { gap: 10px !important; padding-left: 12px !important; padding-right: 12px !important; }
+  [data-sym-nav] > div { gap: 6px !important; }
+}
+@media (max-width: 339.98px) {
+  [data-sym-nav] > a > span { display: none; }
+}
+
 /* The footer's navigation row renders 22px tall, two pixels under the 24×24
    floor WCAG 2.5.8 sets for every pointer, not only touch. They are
    standalone links in a row rather than links inside a sentence, so the
@@ -282,17 +298,66 @@ summary::-webkit-details-marker { display: none; }
 @media (pointer: coarse) {
   [data-sym-nav] a,
   [data-sym-menu] a,
-  [role="tab"],
+  [data-sym-lang],
   [data-act],
   a[data-hv],
-  a[href^="https://www.sell2inspire.agency"],
   summary {
     min-height: 44px;
   }
   /* Short labels - "FAQ", "Вход" - are tall enough but too narrow to hit. */
-  [role="tab"],
+  [data-sym-lang],
   a[data-hv="hv19"] { min-width: 44px; }
 }
+
+/* --- quiet links: words with a line under them, for the ways in that are not the main one --- */
+a[data-quiet] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(169, 188, 255, .38);
+  text-underline-offset: 5px;
+}
+a[data-quiet]:hover,
+a[data-quiet]:focus-visible { text-decoration-color: currentColor; }
+
+/* --- the button that stops everything that moves by itself (app.js, initStill) --- */
+[data-sym-still] {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .8rem;
+  color: #8f8fa3;
+  cursor: pointer;
+  transition: color .25s;
+}
+[data-sym-still][hidden] { display: none; }
+@media (pointer: coarse) { [data-sym-still] { min-height: 44px; } }
+[data-sym-still]:hover { color: #f6f6f9; }
+[data-sym-still]::before {
+  content: '';
+  box-sizing: border-box;
+  width: 9px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 3px;
+}
+.sym-still [data-sym-still]::before {
+  border-color: transparent transparent transparent currentColor;
+  border-width: 5px 0 5px 9px;
+}
+.sym-still body::before,
+.sym-still body::after,
+.sym-still [data-sym-strip],
+.sym-still [style*="symMarq"],
+.sym-still [style*="symPulse"],
+.sym-still [style*="#ff5a5a"]::after,
+.sym-still [data-persona]::after,
+.sym-still [data-chat-card]::before,
+.sym-still [data-gridfield]::after { animation-play-state: paused !important; }
 
 /* ============================================================
    6. Ambient drift
@@ -544,6 +609,17 @@ section[data-band] {
   min-width: 0;
 }
 
+/* Five cards in one row: a title of one line keeps the room of two, so every text starts on the same line. */
+@media (min-width: 1180px) {
+  [data-titles="2"] > * > :first-child { min-height: 52px; }
+}
+
+/* The audit card is a short list beside six cards of text. With equal halves the texts wrapped into narrow columns and
+   left a quarter of the audit card empty. */
+@media (min-width: 1024px) {
+  [data-audit] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; }
+}
+
 /* Wide instruments scroll inside their own box rather than pushing the
    page sideways. */
 [data-scroll-x] {
@@ -629,37 +705,45 @@ section[data-band] {
   100% { transform: scale(2.2); opacity: 0; }
 }
 
-/* --- hero strip: the placeholder frames' play buttons -----------------
-   Hovering the frame arms the button: the glyph brightens, the disc
-   grows a touch, and two rings leave it in alternation. The colour and
-   border arrive inline, hence the !important on those two. */
+/* --- hero strip: a frame of a video ------------------------------------
+   The same character as on the card before it, closer up and speaking: the
+   words of the caption with the ones being said marked, the way the editor
+   writes them on a finished video, and a line for how far it has played. */
 
-[data-sym-strip] div[style*="place-items"][style*="border-radius:50%"] {
-  position: relative;
-  transition: color .35s, border-color .35s,
-    transform .45s cubic-bezier(.16, 1, .3, 1);
-}
-[data-sym-strip] div[style*="place-items"][style*="border-radius:50%"]::before,
-[data-sym-strip] div[style*="place-items"][style*="border-radius:50%"]::after {
-  content: "";
+[data-clip-words] {
   position: absolute;
-  inset: -1px;
-  border-radius: 50%;
-  border: 1px solid rgba(138, 166, 255, 0.55);
-  opacity: 0;
-  pointer-events: none;
+  left: 12px;
+  right: 12px;
+  bottom: 26px;
+  text-align: center;
+  font-size: clamp(.95rem, 1.35vw, 1.14rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  color: #fff;
+  text-wrap: balance;
 }
-[data-sym-strip] > div:hover div[style*="place-items"][style*="border-radius:50%"] {
-  color: #c6d1ff !important;
-  border-color: rgba(138, 166, 255, 0.55) !important;
-  transform: scale(1.08);
+[data-clip-words] b {
+  font-weight: inherit;
+  padding: 1px 7px 2px;
+  border-radius: 6px;
+  background: #6b3af0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-[data-sym-strip] > div:hover div[style*="place-items"][style*="border-radius:50%"]::before {
-  animation: symRipple 1.6s cubic-bezier(.16, 1, .3, 1) infinite;
+[data-clip-bar] {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .24);
+  overflow: hidden;
 }
-[data-sym-strip] > div:hover div[style*="place-items"][style*="border-radius:50%"]::after {
-  animation: symRipple 1.6s cubic-bezier(.16, 1, .3, 1) .55s infinite;
-}
+[data-clip-bar] i { display: block; height: 100%; border-radius: 99px; background: #f6f6f9; }
+
+/* the ring that leaves a step's number as it lights (section 11) */
 @keyframes symRipple {
   0%   { transform: scale(1);   opacity: .7; }
   100% { transform: scale(2.1); opacity: 0; }
@@ -958,7 +1042,7 @@ section[data-band] {
 .sym-step:not(.sym-on) .sym-step-n {
   border-color: rgba(255, 255, 255, .12) !important;
   background: rgba(255, 255, 255, .03) !important;
-  color: #7d7d90 !important;
+  color: #8f8fa3 !important;
 }
 .sym-step.sym-on .sym-step-n::after {
   content: '';
@@ -1002,7 +1086,7 @@ section[data-band] {
   transition-delay: calc(.35s + var(--i, 0) * 85ms);
 }
 .sym-on .sym-x::after { transform: scaleX(1); }
-.sym-on .sym-x { color: #666677 !important; }
+.sym-on .sym-x { color: #808092 !important; }
 
 /* --- depth that follows the scroll --------------------------------------
    Driven by the scroll position itself (a view timeline), so no script runs
@@ -1089,7 +1173,8 @@ section[data-band] {
   [data-persona-media] img[src*="persona-anna"] { object-position: 64% 22% !important; }
   [data-persona-media] > div { display: none; }
   [data-persona-card] > div:last-child { padding: 16px 16px 18px !important; }
-  div[style*="width:clamp(196px,19vw,254px)"] { width: 136px !important; }
+  [data-persona], [data-clip] { width: 136px !important; }
+  [data-clip-words] { font-size: .84rem; bottom: 22px; left: 8px; right: 8px; }
 }
 
 /* --- the slate plays by itself on a phone: the current rail fills over the step's time (app.js, initSlate) --- */
