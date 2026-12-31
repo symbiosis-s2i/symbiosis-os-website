@@ -69,3 +69,7 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
 - **Screen details.** Wrap each real app screen in a full-size link with a translated destination. When a browser can
   open a dialog, it enlarges the exact picture it already picked for that language and width. A regular link remains
   available without JavaScript. Keep the captions about the demo dates: these are separate examples.
+- **Font weights.** The local WOFF2s keep their original character maps. The display face only needs 500 and the mono
+  face only 400. Manrope covers 400 to 500. To regenerate, use fontTools varLib.instancer on the original Latin and
+  Cyrillic files from the redesign, with wght=500, wght=400 and wght=400:400:500 respectively. Preserve the font
+  notices, bump filenames, and update the 404 page and preloads as well as the stylesheet.

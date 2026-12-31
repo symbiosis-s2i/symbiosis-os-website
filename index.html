@@ -41,14 +41,15 @@
   window.__symLang = lang;
   window.__symLangAuto = auto;
   if (lang === 'en') {
-    // Hidden until app.js has swapped the text; the style below shows the page anyway after 1.5s if it never does.
+    // Avoid loading Bulgarian fonts and lazy screenshots just before swapping them out.
     document.documentElement.setAttribute('data-boot', 'en');
+    // Keep the original text available even if a script stalls.
+    setTimeout(function () { document.documentElement.removeAttribute('data-boot'); }, 1500);
   }
 })();
 </script>
 <style>
-html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s linear 1.5s forwards; }
-@keyframes sym-boot-reveal { to { opacity: 1; } }
+html[data-boot] body { display: none; }
 </style>
 
 <title>Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire</title>
@@ -77,10 +78,8 @@ html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
-<!-- The faces that draw the first screen. -->
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-cyr.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-lat.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyr.woff2" crossorigin>
+<!-- Latin is used by the wordmark in both languages. Let the browser request other faces by unicode-range. -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-lat-2.woff2" crossorigin>
 
 <link rel="stylesheet" href="styles.css">
 
@@ -207,7 +206,7 @@ html[data-boot]:not(.sym-ready) body { opacity: 0; animation: sym-boot-reveal 0s
 <div class="cta"><a class="btn" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><a class="btn ghost" href="https://symbiosis-os.sell2inspire.agency/demo/try" target="_blank" rel="noopener" data-i="n.cta.demo">Разгледайте демото</a></div>
 <p class="hint"><span data-i="n.hero.hint">Отваряте демото веднага с примерни данни.</span> <a class="" href="https://symbiosis-os.sell2inspire.agency/demo/paid" target="_blank" rel="noopener" data-i="hero.ctaTrial">Платен пробен период</a></p></div>
 <div class="join" role="img" aria-label="Лично видео за Стоян Велев от Велур ООД. В профила му виждате, че е изгледал видеото докрай и е отворил офертата. Следващата стъпка е обаждане." data-ia="aria-label:n.hero.alt">
-<div class="clip"><img src="assets/img/persona-kaloyan.webp" alt="" width="900" height="1125"><span class="tag" data-i="n.hero.tag">Лично видео</span><p class="say"><span data-i="n.hero.hi">Здравейте,</span> <b data-i="n.hero.hiName">Стоян.</b></p></div>
+<div class="clip"><img fetchpriority="high" src="assets/img/persona-kaloyan.webp" alt="" width="900" height="1125"><span class="tag" data-i="n.hero.tag">Лично видео</span><p class="say"><span data-i="n.hero.hi">Здравейте,</span> <b data-i="n.hero.hiName">Стоян.</b></p></div>
 <div class="card"><div class="who"><div><strong data-i="n.client">Велур ООД</strong><span data-i="n.contact">Стоян Велев, управител</span></div><span class="stage" data-i="n.stage">Оферта</span></div>
 <p class="fit"><span data-i="n.fit">Съвпадение</span> <i></i><b>87</b></p>
 <ol class="events"><li class="e1"><span class="when" data-i="n.ev1.when">Понеделник, 09:14</span><p data-i="n.ev1">Изпратено лично видео</p></li><li class="seen"><span class="when">11:02</span><p data-i="n.ev2">Гледано докрай</p></li><li class="e3"><span class="when">11:05</span><p data-i="n.ev3">Отворена оферта Premium</p></li><li class="next"><span class="when" data-i="n.ev4.when">Следваща стъпка</span><p data-i="n.ev4">Обадете се до петък в 14:00 ч.</p></li></ol></div>
