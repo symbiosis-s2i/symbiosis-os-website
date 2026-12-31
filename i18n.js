@@ -257,7 +257,12 @@ window.I18N = {
     "st.s5.src": "Qatalog и Cornell, 2021",
     "aria.bg": "BG, български",
     "aria.en": "EN, English",
-    "ind.choose": "Изберете индустрия"
+    "ind.choose": "Изберете индустрия",
+    "view.full": "Вижте в пълен размер",
+    "view.close": "Затворете",
+    "view.screen": "Екран от демото",
+    "view.timeline": "Хронологията в демото няколко дни по-късно",
+    "view.dashboard": "Примерно табло за друг период"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -511,6 +516,11 @@ window.I18N = {
     "st.s5.src": "Qatalog and Cornell, 2021",
     "aria.bg": "BG, български",
     "aria.en": "EN, English",
-    "ind.choose": "Choose an industry"
+    "ind.choose": "Choose an industry",
+    "view.full": "View full size",
+    "view.close": "Close",
+    "view.screen": "Demo screen",
+    "view.timeline": "The demo timeline a few days later",
+    "view.dashboard": "Sample dashboard from a different period"
   }
 };

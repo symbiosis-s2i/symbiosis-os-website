@@ -182,9 +182,26 @@ h1 em{display:block;margin-top:.1em;font:italic 400 1.5em/1.12 var(--serif);lett
 
 /* one screen in the morning */
 .screens{position:relative;margin-top:36px;padding:0 0 56px}
-.screens img{border:1px solid var(--line2)}
+.screens img{width:100%;border:1px solid var(--line2);border-radius:inherit}
 .screens .wide{width:93%;border-radius:12px}
 .screens .phone{position:absolute;right:0;bottom:0;width:21.5%;border-radius:22px}
+
+/* Let visitors read the original pixels even on a narrow phone. */
+.zoom{display:block;color:var(--cyan);text-decoration:none;cursor:zoom-in}
+.zoom span{display:flex;align-items:center;min-height:44px;font:400 13px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.zoom:hover span{color:var(--bright)}
+.zoom:focus-visible{outline-offset:0}
+.shot:has(.zoom){padding-bottom:0}
+.bare figcaption,.period{color:var(--dim);font-size:14px}
+.screens .phone{background:var(--bg)}
+.screens .phone span{justify-content:center}
+#screen:not([open]){display:none}
+#screen{max-height:92vh;max-height:92dvh;max-width:94vw;background:var(--panel);color:var(--fg);padding:0;border:1px solid var(--line2);border-radius:12px}
+#screen::backdrop{background:rgba(4,5,13,.9)}
+.screen-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.screen-scroll{max-height:calc(92vh - 68px);max-height:calc(92dvh - 68px);overflow:auto;overscroll-behavior:contain}
+.screen-scroll:focus-visible{outline-offset:-3px}
+.screen-scroll img{max-width:none}
 
 /* faces */
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}

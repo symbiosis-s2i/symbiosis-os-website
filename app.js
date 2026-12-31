@@ -180,6 +180,31 @@
     window.addEventListener('resize', later);
   }
 
+  /* Use the actual phone or desktop image already on the page. A plain link works without dialog support. */
+  var screen = document.getElementById('screen');
+  if (screen.showModal) {
+    var enlarged = screen.querySelector('img');
+    var viewport = screen.querySelector('.screen-scroll');
+    each(document.querySelectorAll('.zoom'), function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
+        var image = link.querySelector('img');
+        enlarged.src = image.currentSrc || image.src;
+        enlarged.alt = image.alt;
+        screen.showModal();
+        e.preventDefault();
+        document.body.style.overflow = 'hidden';
+        viewport.scrollLeft = viewport.scrollTop = 0;
+      });
+    });
+    screen.querySelector('button').addEventListener('click', function () { screen.close(); });
+    screen.addEventListener('click', function (e) { if (e.target === screen) screen.close(); });
+    screen.addEventListener('close', function () {
+      document.body.style.overflow = '';
+      enlarged.removeAttribute('src');
+    });
+  }
+
   /* ---------- portraits: names also work without a swipe ---------- */
 
   var faces = document.querySelector('.faces');

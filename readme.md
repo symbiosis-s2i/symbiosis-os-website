@@ -66,3 +66,6 @@ Bulgarian and `?lang=en` in English, each with its own canonical address, so bot
 - **A changed file in `assets/` gets a new name.** Browsers keep the old one for a day (`_headers`).
 - **Phone controls.** Below 740px the names select the portraits, and the industry chooser expands the same list of
   buttons the desktop uses. Without JavaScript each industry has its own heading above the text. Keep the keys in sync.
+- **Screen details.** Wrap each real app screen in a full-size link with a translated destination. When a browser can
+  open a dialog, it enlarges the exact picture it already picked for that language and width. A regular link remains
+  available without JavaScript. Keep the captions about the demo dates: these are separate examples.
