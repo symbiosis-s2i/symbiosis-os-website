@@ -7,93 +7,20 @@
 
   /* ---------- language ---------- */
 
+  // Each address has its language written into its HTML (/ Bulgarian, /en/ English, scripts/build-en.mjs makes en/index.html).
+  // scripts/check.mjs keeps these metadata strings equal to what the two pages say.
   var META = {
     bg: {
       title: 'Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire',
-      desc: 'Видео с AI, кампанийни страници, клиенти, оферти, проекти и финанси в една система. Водещите AI модели са вградени, без отделни абонаменти.'
+      desc: 'Видео с AI, кампанийни страници, клиенти, оферти, проекти и финанси в една система. Водещите AI модели са вградени, без отделни абонаменти.',
+      imageAlt: 'Symbiosis OS: съдържание, което носи клиенти, и система, която затваря сделките'
     },
     en: {
       title: 'Symbiosis OS - AI platform for video, sales and clients | Sell 2 Inspire',
-      desc: 'AI video, campaign pages, clients, proposals, projects and finances in one system. The leading AI models are built in, with no separate subscriptions.'
+      desc: 'AI video, campaign pages, clients, proposals, projects and finances in one system. The leading AI models are built in, with no separate subscriptions.',
+      imageAlt: 'Symbiosis OS: Content that brings clients in. A system that closes the deals.'
     }
   };
-
-  var lang = 'bg';
-
-  // remember: false when the page picked the language itself (from the browser's language), so a guess is never
-  // stored as if the visitor had chosen it. A click on BG or EN, or ?lang= in the address, is a choice.
-  function swap(next, remember) {
-    var dict = window.I18N && window.I18N[next];
-    lang = next;
-    document.documentElement.lang = next;
-
-    if (dict) {
-      // textContent, not innerHTML: the dictionary is content, and none of these strings carry markup.
-      each(document.querySelectorAll('[data-i]'), function (el) {
-        var v = dict[el.getAttribute('data-i')];
-        if (typeof v === 'string') el.textContent = v;
-      });
-      // Alt texts, labels and the pictures of the app, which differ by language: "attribute:key" pairs.
-      each(document.querySelectorAll('[data-ia]'), function (el) {
-        each(el.getAttribute('data-ia').split(' '), function (pair) {
-          var spec = pair.split(':');
-          var v = dict[spec[1]];
-          if (typeof v === 'string' && el.getAttribute(spec[0]) !== v) el.setAttribute(spec[0], v);
-        });
-      });
-    }
-
-    var meta = META[next];
-    var set = function (selector, value) {
-      var el = document.querySelector(selector);
-      if (el) el.setAttribute('content', value);
-    };
-    document.title = meta.title;
-    set('meta[name="description"]', meta.desc);
-    set('meta[property="og:title"]', meta.title);
-    set('meta[property="og:description"]', meta.desc);
-
-    // The structured data (index.html) repeats the questions and answers: they follow the language on the screen.
-    var ld = document.querySelector('script[type="application/ld+json"]');
-    if (ld && dict) {
-      try {
-        var data = JSON.parse(ld.textContent);
-        data['@graph'].forEach(function (part) {
-          if (part['@type'] === 'SoftwareApplication') part.description = meta.desc;
-          if (part['@type'] === 'FAQPage') part.mainEntity.forEach(function (question, i) {
-            question.name = dict['faq.q' + (i + 1)];
-            question.acceptedAnswer.text = dict['faq.a' + (i + 1)];
-          });
-        });
-        ld.textContent = JSON.stringify(data);
-      } catch (e) { /* a page without readable structured data still works */ }
-    }
-
-    each(document.querySelectorAll('[data-lang]'), function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === next ? 'true' : 'false');
-    });
-
-    if (remember !== false) {
-      try { localStorage.setItem('sym-lang', next); } catch (e) { /* private mode */ }
-    }
-  }
-
-  function choose(next) {
-    if (next === lang) return;
-    // The address says which language is on the screen, so a link copied from here opens in the same one.
-    try {
-      var here = new URL(location.href);
-      here.searchParams.set('lang', next);
-      history.replaceState(history.state, '', here.href);
-    } catch (e) { /* opened from a file, or an old browser */ }
-    var apply = function () { swap(next); fit(); };
-    if (!reduceMotion && document.startViewTransition) document.startViewTransition(apply);
-    else apply();
-  }
-
-  each(document.querySelectorAll('[data-lang]'), function (b) {
-    b.addEventListener('click', function () { choose(b.getAttribute('data-lang')); });
-  });
 
   /* ---------- menu ---------- */
 
@@ -185,17 +112,6 @@
   }
 
   /* ---------- start ---------- */
-
-  // The opening language is decided by the script at the top of index.html (so the page never flashes the wrong one):
-  // ?lang= in the address, then the visitor's last choice, then the browser's language.
-  var initial = window.__symLang;
-  if (initial !== 'en' && initial !== 'bg') {
-    initial = null;
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'en' || q === 'bg') initial = q;
-    else { try { initial = localStorage.getItem('sym-lang'); } catch (e) { /* private mode */ } }
-  }
-  if (initial === 'en') swap('en', !window.__symLangAuto);
 
   // Text is in place: show the page.
   document.documentElement.classList.add('sym-ready');
