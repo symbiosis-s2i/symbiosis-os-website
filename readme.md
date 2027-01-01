@@ -1,82 +1,110 @@
 # Symbiosis landing page
 
-Static site for `symbiosis.sell2inspire.agency`. No build step, no framework, no runtime dependency: the files in this
+Static site for `symbiosis.sell2inspire.agency`. Nothing is built on the server, no framework, no package: the files in this
 folder are the site.
 
 ```
 python3 -m http.server 8901      # then open http://localhost:8901
+node scripts/build-en.mjs        # after every change of index.html or i18n.js
 node scripts/check.mjs           # before every commit
 ```
 
-The check needs only Node. It finds what breaks this page without an error message: a text missing in one language, a
+The scripts need only Node. The check finds what breaks this page without an error message: a text missing in one language, a
 Bulgarian text changed in one of its two places, structured data that says something else than the page, a link to a
-section or a file that is not there, a letter the serif does not have.
+section or a file that is not there, a file that no page uses, type below 13px, an English page that was not made again, a
+language switcher that marks the wrong language.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | The Bulgarian page at `/`, in Bulgarian in the markup |
-| `en/index.html` | The English page at `/en/`, made by `scripts/build-en.mjs` from `index.html` and `i18n.js` |
-| `_redirects` | Netlify: `/?lang=en` goes to `/en/` (301, `lang=en` as its own matcher field) |
-| `styles.css` | Fonts, colours, layout, breakpoints and the motion |
-| `app.js` | Language, menu, the hero's video line, the line of the story, the industry buttons |
-| `i18n.js` | Bulgarian and English: every `data-i` (text) and `data-ia` (attribute) of the markup |
+| `index.html` | The Bulgarian page at `/`, with its texts in the markup |
+| `en/index.html` | The English page at `/en/`, made by `scripts/build-en.mjs`. Never edited by hand |
+| `i18n.js` | Bulgarian and English: every `data-i` (text) and `data-ia` (attribute) of the markup, and `META` (title and description). Only the scripts read it, the pages do not load it |
+| `styles.css` | Fonts, colours, layout, breakpoints, motion, high contrast, print |
+| `app.js` | The menu, the line of the story, the list of industries, old links |
 | `404.html` | What the server shows for an address that does not exist |
 | `robots.txt`, `sitemap.xml` | For search engines: both languages |
+| `_redirects` | Netlify: `/?lang=en` goes to `/en/` (301, `lang=en` as its own matcher field) |
 | `_headers` | Security and cache headers. Netlify reads it; another server needs the same lines in its own settings |
-| `assets/fonts/` | woff2, Latin and Cyrillic: Manrope, Unbounded and JetBrains Mono (the app's own fonts), and the serif |
-| `assets/img/` | 3 portraits, the mark, the icons, and `share-2.jpg` (1200 x 630, shown when a link is shared) |
-| `assets/img/app/` | Screens of the app, each in Bulgarian and English and for desktop and phone |
+| `assets/fonts/` | Unbounded and Manrope (the app's own fonts), Latin and Cyrillic, with their licence |
+| `assets/img/` | 3 portraits, the mark, the icons, and `share-3.jpg` (1200 x 630, shown when a link is shared) |
+| `assets/img/app/` | The app's home screen, `home-<width>-<language>.webp`: the same screen photographed at four widths |
+
+## The order of the page
+
+1. The hero: what Symbiosis OS is, and one picture that shows it, a video that goes on as the client's record.
+2. `#story`: one deal from the video to the money, in six steps with the same client.
+3. `#faces`: the avatars that speak in such videos.
+4. `#day`: the app's home screen.
+5. `#ten` and `#inside`: ten apps become one, and the whole list of what is included.
+6. `#search`: the AI search audit. It is the last of the product sections on purpose: a visitor has to know what the
+   platform is before a question about being found by AI means anything.
+7. `#industries`, `#start`, `#faq`, `#contact`: for whom it is, how it starts, questions, the last call.
+
+Each thing is said once, and the menu names the sections in this order. Before adding a section, check that no other one
+answers the same question.
 
 ## Language
 
 Two static addresses, one language each, readable with JavaScript off: `/` is Bulgarian (`index.html`) and `/en/` is
 English (`en/index.html`). Neither redirects by browser language. The language switcher is real links to `/` and `/en/`,
-visible on desktop and phone with or without JavaScript, so it needs no script. Both pages carry matching `hreflang="bg"`
-(`/`), `hreflang="en"` (`/en/`) and `hreflang="x-default"` (`/`) links.
+visible on desktop and phone with or without JavaScript. Both pages carry matching `hreflang="bg"` (`/`), `hreflang="en"`
+(`/en/`) and `hreflang="x-default"` (`/`) links.
 
-`en/index.html` is made from `index.html` and the English texts in `i18n.js` (titles and descriptions from `META` in
-`app.js`): `node scripts/build-en.mjs`. `scripts/check.mjs` fails when it differs from that output, or when metadata,
-canonical, alternates, JSON-LD or switcher links disagree. Old `/?lang=en` links go to `/en/` by the 301 rule in `_redirects`
-(in `_redirects` a query parameter is its own matcher field: `/  lang=en  /en/  301`). Plain `python3 -m http.server` does not
-read `_redirects`, so on a local server without Netlify routing open `/en/` directly.
+Old `/?lang=en` links go to `/en/` by the 301 rule in `_redirects` (there a query parameter is its own matcher field:
+`/  lang=en  /en/  301`). Plain `python3 -m http.server` does not read `_redirects`, so on a local server open `/en/` directly.
 
-## Things worth knowing before editing
+## How it is written
 
-- **Text lives in two places.** Bulgarian is in `index.html` and in `i18n.js`; English only in `i18n.js`. The title and the
-  description are also in `META` in `app.js`, and the questions also in the structured data at the top of `index.html`.
-  `scripts/check.mjs` compares them. Never edit `en/index.html` by hand: run `node scripts/build-en.mjs`.
-- **`data-ia` holds one or more `attribute:key` pairs**, separated by a space. The app's screens differ by language, so their
-  `src`, `srcset` and (where it differs) `height` are texts in `i18n.js` too.
-- **It looks like the app on purpose.** Colours, fonts and shapes are those of the app's dark theme (`:root` in `styles.css`):
-  a flat ground, hairlines, one filled button style, sentence case, weights 400 and 500, nothing below 11px. No glow, no
-  gradient text, no emoji, no decorative icons.
-- **The hero is one picture.** The progress line of the video ends exactly at the dot "Гледано докрай" in the client's card.
-  The first CSS grid row holds the portrait and the top of the record. The progress line and watched dot share
-  its bottom edge, including without JavaScript. Check the join at 320px if you adjust the card or its dots.
-- **The screens are real, the client is made up.** `assets/img/app/` are photographs of the app's demo with sample data; the
-  chat, the signed offer and the task list are drawn in HTML. "Велур ООД" and Стоян Велев do not exist, and the section says
-  so. When the app changes its look, take the screens again (1300 px wide for the widest, webp).
-- **Everything is there without JavaScript.** All eight industry texts, the links of the header and the finished hero show;
-  the fallback styles in `styles.css` also cover a failed script download.
-- **Motion happens once.** The hero plays for five seconds and stops; the line of the story follows the scroll. With reduced
-  motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
+- Plain sentences to the visitor. In Bulgarian the visitor is "вие" with a small letter; only the video's text, a letter to one
+  person, says "Ви".
+- No em dashes, no dots or arrows between fragments, no emoji, no words in capitals, no small label above a heading. The check
+  refuses the signs.
+- A sentence says what the app does today. No figures from research, no ratings, no "times faster".
+- The example is one story: Велур ООД, Стоян Велев and Студио Север do not exist (the page says so), and their dates, sums and
+  package are the same in every panel. Changing one means changing the others.
+- A short word does not stay alone at the end of a line and a dash never starts one: `&nbsp;` in the markup, U+00A0 in `i18n.js`.
+
+## How it looks
+
+- **Like the app, on purpose.** Colours, fonts and shapes are those of the app's dark theme (`:root` in `styles.css`): a flat
+  ground, hairlines, one filled button style, sentence case, weights 400 and 500, nothing below 13px. No glow, no gradient text,
+  no decorative icons.
+- **Two typefaces.** Unbounded for headings, Manrope for everything else, also for times and sums. No monospace for small labels
+  and no serif for effect. Cyrillic shows in its Bulgarian forms because the page is marked `lang="bg"`.
+- **No line moves when the fonts arrive.** "Unbounded stand-in" in `styles.css` is the system's font at the width of Unbounded.
+- **The hero is one picture.** The progress line of the video ends exactly at the dot of the watched video in the client's
+  record: both hang on the bottom edge of the first CSS grid row. Check the join at 320px after a change of the card or its dots.
+- **The panels of the story are drawn in HTML** after the app's own screens, so that they stay sharp and readable on a phone.
+  The home screen is a photograph of the app's demo. When the app changes its look, take it again in both languages at the four
+  widths (344, 480, 720 and 960 px). The `<source media>` lines in `index.html` choose between them, so a phone shows the app
+  as it is on a phone.
+- **Motion happens once.** The hero plays for under five seconds and stops; the line of the story follows the scroll. With
+  reduced motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
+
+## On every screen
+
+- Type and everything that holds type is in `rem`, breakpoints are in `em`: a visitor who enlarges the letters of the browser
+  gets the layout that fits them.
+- The steps down are 1180, 1023, 900, 700, 560, 359 and 319 px. The one at 319 is for the cover screens of folding phones and
+  for a phone with large letters; the one at 263 for letters twice their size. Above 2200 px everything is drawn a little larger.
+- **Everything is there without JavaScript**: all eight industry texts, the links of the header, the finished hero. The
+  `html:not(.sym-boot)` rules also cover a script that failed to load.
+- The last two blocks of `styles.css` are for Windows high contrast and for paper.
+- After a change look at 280, 360, 820, 1024, 1440 and 1920 px in both languages, and once with the letters at 200%.
+
+## Worth knowing before you change something
+
+- **Bulgarian lives in two places**, `index.html` and `i18n.js`; the questions also in the structured data at the top of
+  `index.html`. `scripts/check.mjs` compares them.
+- **`data-ia` holds one or more `attribute:key` pairs**, separated by a space. The pictures of the home screen and the signature
+  differ by language, so they are texts in `i18n.js` too.
+- **Shared links open at once, links on the page glide.** `app.js` adds `sym-glide` to `<html>` after the page has loaded.
 - **Links from before the redesign still work.** `MOVED` in `app.js` sends the old section names (`#synema`, `#features`,
-  `#compare` ...) to the new ones. `#day` goes to the dashboard. `#ai` opens the answer about AI access.
-- **A dash never starts a line.** The space before " – " is a non-breaking one (U+00A0).
-- **The serif.** "Един организъм." and "Повече бизнес. Повече живот." are set in Playfair Display italic (`class="serif"`).
-  The two `serif-*.woff2` files hold only the letters those texts need. A new text there needs its letters added to the
-  files and to the `unicode-range` in `styles.css`; otherwise the word shows in two different fonts.
-- **Numbers from research carry their source.** Each figure in the strip under the hero links to where it comes from. A
-  figure without a source that can be opened does not go on the page.
+  `#aisearch` ...) to the new ones. `#ai` opens the answer about AI access.
 - **A changed file in `assets/` gets a new name.** Browsers keep the old one for a day (`_headers`).
-- **Phone controls.** Below 740px the names select the portraits, and the industry chooser expands the same list of
-  buttons the desktop uses. Without JavaScript each industry has its own heading above the text. Keep the keys in sync.
-- **Screen details.** Wrap each real app screen in a full-size link with a translated destination. When a browser can
-  open a dialog, it enlarges the exact picture it already picked for that language and width. A regular link remains
-  available without JavaScript. Keep the captions about the demo dates: these are separate examples.
-- **Font weights.** The local WOFF2s keep their original character maps. The display face only needs 500 and the mono
-  face only 400. Manrope covers 400 to 500. To regenerate, use fontTools varLib.instancer on the original Latin and
-  Cyrillic files from the redesign, with wght=500, wght=400 and wght=400:400:500 respectively. Preserve the font
-  notices, bump filenames, and update the 404 page and preloads as well as the stylesheet.
+- **Anna's portrait is small.** The file is 800 x 533 and a high-resolution laptop draws it at about 1060 x 816 pixels. A larger
+  original (about 1600 px wide) would make it sharper; the other two are large enough.
+- **The font files** hold only the weights the page uses: Unbounded 500, Manrope 400 to 500. A new weight needs new files
+  (fontTools `varLib.instancer` on the originals), new names, and the same change in `404.html` and in the preloads of `index.html`.

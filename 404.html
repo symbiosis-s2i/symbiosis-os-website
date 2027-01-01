@@ -18,7 +18,7 @@ body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-dir
 header { padding: 20px clamp(20px, 5vw, 44px); }
 header a { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; }
 main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 720px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 44px) 120px; }
-h1 { margin: 0 0 16px; font: 500 clamp(1.6rem, 5vw, 2.4rem)/1.2 Unbounded, Manrope, sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+h1 { margin: 0 0 16px; font: 500 clamp(1.6rem, 5vw, 2.4rem)/1.2 Unbounded, Manrope, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
 p { margin: 0 0 12px; color: #a9b0c6; text-wrap: pretty; }
 nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; color: #fff; font-weight: 500; text-decoration: none; background: linear-gradient(135deg, #5a5ad9, #1f70a8); }
@@ -29,12 +29,12 @@ a:focus-visible { outline: 2px solid #2fd0f0; outline-offset: 3px; }
 <body>
 <header><a href="/"><img src="/assets/img/symbiosis-mark.webp" alt="" width="28" height="28">Symbiosis&nbsp;OS</a></header>
 <main>
-  <h1>Тази страница не съществува.</h1>
+  <h1>Тази страница не съществува</h1>
   <p>Адресът е сгрешен или страницата е преместена.</p>
   <p lang="en">This page does not exist. The address is wrong or the page has moved.</p>
   <nav aria-label="Навигация">
     <a href="/">Към началото</a>
-    <a href="/?lang=en" lang="en" hreflang="en">Go to the home page</a>
+    <a href="/en/" lang="en" hreflang="en">Go to the home page</a>
   </nav>
 </main>
 </body>

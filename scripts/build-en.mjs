@@ -1,14 +1,14 @@
-// Makes en/index.html from index.html and the English texts in i18n.js (metadata from META in app.js), so the two pages
-// share one layout, section order and design and can never drift in what is on them. Run: node scripts/build-en.mjs
+// Makes en/index.html from index.html and the English texts in i18n.js (its title and description from META there), so the
+// two pages share one layout, section order and design and can never drift in what is on them. Run: node scripts/build-en.mjs
 // scripts/check.mjs runs the same function in memory and fails when en/index.html on disk is not what this produces.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://symbiosis.sell2inspire.agency';
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\u00a0/g, '&nbsp;');
 const rootAsset = (value, attr) => {
   if (attr === 'srcset') return value.split(',').map((part) => (part.trim().startsWith('assets/') ? '/' + part.trim() : part.trim())).join(', ');
   return value.startsWith('assets/') ? '/' + value : value;
@@ -62,29 +62,27 @@ export function buildEn(html, enTexts, metaEn) {
   });
 
   // Assets on /en/ resolve from the site root, never from /en/assets/.
-  out = out.replace(/\s(href|src|srcset)="(styles\.css|i18n\.js|app\.js|assets\/[^"]*)"/g, (whole, attr, value) =>
+  out = out.replace(/\s(href|src|srcset)="(styles\.css|app\.js|assets\/[^"]*)"/g, (whole, attr, value) =>
     ` ${attr}="${attr === 'srcset' ? rootAsset(value, 'srcset') : '/' + value}"`);
   out = out.replace(/href="\/\/+/g, 'href="/');
 
-  // Real links for the language switcher (aria-label already localized by data-ia above); English is current on /en/.
-  out = out.replace(/<a class="lang-link" href="\/\/+"([^>]*)>/g, (whole, attrs) => '<a class="lang-link" href="/"' + attrs.replace(/\saria-current="[^"]*"/g, '') + '>');
-  out = out.replace(/<a class="lang-link" href="\/en\/"([^>]*)>/g, (whole, attrs) => '<a class="lang-link" href="/en/"' + attrs.replace(/\saria-current="[^"]*"/g, '') + ' aria-current="true">');
+  // In the language switcher the current language here is English (the labels are already localized by data-ia above).
+  out = out.replace(/(<a class="lang-link" href="([^"]*)"[^>]*?)(?: aria-current="true")?>/g, (whole, link, href) =>
+    link + (href === '/en/' ? ' aria-current="true"' : '') + '>');
 
   return out;
 }
 
 export function loadInputs() {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
-  const app = readFileSync(join(root, 'app.js'), 'utf8');
   const box = {};
   new Function('window', readFileSync(join(root, 'i18n.js'), 'utf8'))(box);
-  new Function('window', app.match(/var META = \{[\s\S]*?\n {2}\};/)[0] + '\nwindow.META = META;')(box);
-  return { html, app, i18n: box.I18N, META: box.META };
+  return { html, i18n: box.I18N, META: box.META };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { html, i18n, META } = loadInputs();
   mkdirSync(join(root, 'en'), { recursive: true });
   writeFileSync(join(root, 'en', 'index.html'), buildEn(html, i18n.en, META.en));
-  if (existsSync(join(root, 'en', 'index.html'))) console.log('wrote en/index.html');
+  console.log('wrote en/index.html');
 }

@@ -1,25 +1,15 @@
-/* Symbiosis OS landing page: language, menu, and the three small things that move. No libraries. */
+/* Symbiosis OS landing page: the menu, the line of the story, the list of industries and the old links. No libraries.
+   The page is complete without this file: the head adds "sym-boot", and the last script of the page takes it back when this
+   one did not finish. */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
-
-  /* ---------- language ---------- */
-
-  // Each address has its language in its own HTML (/ Bulgarian, /en/ English). scripts/build-en.mjs makes en/index.html
-  // from index.html and META below; scripts/check.mjs keeps them equal. Never switches by browser language.
-
-var META = {
-    bg: {
-      title: 'Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire',
-      desc: 'Видео с AI, кампанийни страници, клиенти, оферти, проекти и финанси в една система. Водещите AI модели са вградени, без отделни абонаменти.'
-    },
-    en: {
-      title: 'Symbiosis OS - AI platform for video, sales and clients | Sell 2 Inspire',
-      desc: 'AI video, campaign pages, clients, proposals, projects and finances in one system. The leading AI models are built in, with no separate subscriptions.'
-    }
-  };;
+  var onChange = function (query, fn) {
+    if (query.addEventListener) query.addEventListener('change', fn);
+    else query.addListener(fn);
+  };
 
   /* ---------- menu ---------- */
 
@@ -45,10 +35,9 @@ var META = {
   panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, true); });
   header.querySelector('.brand').addEventListener('click', function () { setMenu(false, true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  var wide = window.matchMedia('(min-width: 1181px)');
-  var onWide = function (m) { if (m.matches) setMenu(false, true); };
-  if (wide.addEventListener) wide.addEventListener('change', onWide);
-  else wide.addListener(onWide);
+  // The widths are those of styles.css, in em like there, so a larger text size changes both at once.
+  var wholeMenu = window.matchMedia('(min-width: 73.8125em)');
+  onChange(wholeMenu, function () { if (wholeMenu.matches) setMenu(false, true); });
 
   /* ---------- the line of the story ---------- */
 
@@ -75,89 +64,30 @@ var META = {
     window.addEventListener('resize', later);
   }
 
-  /* Use the actual phone or desktop image already on the page. A plain link works without dialog support. */
-  var screen = document.getElementById('screen');
-  if (screen.showModal) {
-    var enlarged = screen.querySelector('img');
-    var viewport = screen.querySelector('.screen-scroll');
-    each(document.querySelectorAll('.zoom'), function (link) {
-      link.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
-        var image = link.querySelector('img');
-        enlarged.src = image.currentSrc || image.src;
-        enlarged.alt = image.alt;
-        screen.showModal();
-        e.preventDefault();
-        document.body.style.overflow = 'hidden';
-        viewport.scrollLeft = viewport.scrollTop = 0;
-      });
-    });
-    screen.querySelector('button').addEventListener('click', function () { screen.close(); });
-    screen.addEventListener('click', function (e) { if (e.target === screen) screen.close(); });
-    screen.addEventListener('close', function () {
-      document.body.style.overflow = '';
-      enlarged.removeAttribute('src');
-    });
+  /* ---------- for whom ---------- */
+
+  var kinds = document.querySelectorAll('.kinds li');
+  var beside = window.matchMedia('(min-width: 56.3125em)');
+
+  function show(kind, open) {
+    kind.classList.toggle('on', open);
+    kind.querySelector('button').setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  function showOnly(kind) { each(kinds, function (other) { show(other, other === kind); }); }
 
-  /* ---------- portraits: names also work without a swipe ---------- */
-
-  var faces = document.querySelector('.faces');
-  var names = document.querySelectorAll('.face-nav button');
-  each(names, function (button, i) {
-    button.addEventListener('click', function () {
-      var distance = faces.children[i].getBoundingClientRect().left - faces.getBoundingClientRect().left;
-      faces.scrollLeft += distance;
+  // Beside the list there is room for one text. Under its name each text opens and closes by itself, so nothing above it moves.
+  each(kinds, function (kind) {
+    kind.querySelector('button').addEventListener('click', function () {
+      if (beside.matches) showOnly(kind);
+      else show(kind, !kind.classList.contains('on'));
     });
   });
-  function markFace() {
-    var left = faces.getBoundingClientRect().left;
-    var nearest = 0, distance = Infinity;
-    each(faces.children, function (face, i) {
-      var gap = Math.abs(face.getBoundingClientRect().left - left);
-      if (gap < distance) { distance = gap; nearest = i; }
-    });
-    if (faces.scrollLeft > 0 && faces.scrollLeft + faces.clientWidth >= faces.scrollWidth - 1) {
-      nearest = names.length - 1;
-    }
-    each(names, function (button, i) {
-      button.setAttribute('aria-pressed', i === nearest ? 'true' : 'false');
-    });
-  }
-  faces.addEventListener('scroll', markFace, { passive: true });
-  window.addEventListener('resize', markFace);
-
-  /* ---------- industries: one set of choices, collapsed on a phone ---------- */
-
-  var toggle = document.querySelector('.kind-toggle');
-  var list = document.querySelector('.kinds');
-  var kinds = list.querySelectorAll('button');
-  function closeChoices() {
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.focus();
-  }
-  toggle.addEventListener('click', function () {
-    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
-  });
-  list.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && toggle.offsetWidth) closeChoices();
-  });
-  each(kinds, function (button) {
-    button.addEventListener('click', function () {
-      var kind = button.getAttribute('data-kind');
-      each(kinds, function (other) { other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
-      each(document.querySelectorAll('.kind'), function (text) { text.classList.toggle('on', text.getAttribute('data-kind') === kind); });
-      var label = toggle.lastElementChild;
-      label.setAttribute('data-i', button.getAttribute('data-i'));
-      label.textContent = button.textContent;
-      if (toggle.offsetWidth) closeChoices();
-    });
-  });
+  onChange(beside, function () { if (beside.matches) showOnly(document.querySelector('.kinds .on') || kinds[0]); });
 
   /* ---------- links shared before the page was redrawn ---------- */
 
-  var MOVED = { synema: 'faces', cinema: 'faces', aisearch: 'search', platform: 'ten', features: 'inside',
-    more: 'inside', modules: 'inside', process: 'start', compare: 'ten' };
+  var MOVED = { synema: 'faces', cinema: 'faces', aisearch: 'search', platform: 'ten', compare: 'ten', stats: 'ten',
+    features: 'inside', more: 'inside', modules: 'inside', process: 'start' };
 
   function followOldAnchor() {
     if (location.hash === '#ai') {
@@ -166,19 +96,21 @@ var META = {
     }
     var id = MOVED[location.hash.slice(1)];
     if (typeof id !== 'string') return;
-    history.replaceState(history.state, '', '#' + id);
-    document.getElementById(id).scrollIntoView();
+    location.replace('#' + id);
   }
 
   /* ---------- start ---------- */
 
-  // The page is already in its language: mark scripts working so the interactive header replaces the fallback.
-  document.documentElement.classList.add('sym-boot');
-  document.documentElement.classList.add('sym-ready');
-  document.documentElement.removeAttribute('data-boot');
+  document.documentElement.classList.add('sym-boot', 'sym-ready');
 
   followOldAnchor();
   window.addEventListener('hashchange', followOldAnchor);
-  if (!reduceMotion) draw();
-  if (!reduceMotion && document.fonts) document.fonts.ready.then(draw);
+  // From now on a link glides to its place. Before the page has loaded, a shared link such as /#faq opens there at once.
+  var glide = function () { setTimeout(function () { document.documentElement.classList.add('sym-glide'); }, 0); };
+  if (document.readyState === 'complete') glide();
+  else window.addEventListener('load', glide);
+  if (!reduceMotion) {
+    draw();
+    if (document.fonts) document.fonts.ready.then(draw);
+  }
 })();
