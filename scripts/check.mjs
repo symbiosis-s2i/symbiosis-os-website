@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildEn, SITE } from './build-en.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(root, name), 'utf8');
@@ -101,6 +102,74 @@ for (const [, key] of page.matchAll(/class="serif" data-i="([^"]+)"/g)) {
     if (missing.length) say(`${key}: the serif has no "${missing.join('')}" (readme.md, "The serif")`);
   }
 }
+
+
+// 6. Two static pages, one per language: / (Bulgarian) and /en/ (English). Each carries its language, metadata and JSON-LD
+//    in its HTML without JavaScript, links to the other with real links, and en/index.html is what build-en.mjs produces.
+const plainHtml = (s) => plain(s);
+if (!existsSync(join(root, 'en', 'index.html'))) say('en/index.html is missing (run: node scripts/build-en.mjs)');
+const enHtml = existsSync(join(root, 'en', 'index.html')) ? readFileSync(join(root, 'en', 'index.html'), 'utf8') : '';
+if (enHtml && enHtml !== buildEn(html, en, META.en)) say('en/index.html is not what scripts/build-en.mjs makes from index.html (run: node scripts/build-en.mjs)');
+
+for (const [name, doc, code, langLocale, otherLocale, texts] of [
+  ['index.html', html, 'bg', 'bg_BG', 'en_US', bg],
+  ['en/index.html', enHtml, 'en', 'en_US', 'bg_BG', en],
+]) {
+  if (!doc) continue;
+  const clean = doc.replace(/<!--[\s\S]*?-->/g, '');
+  const head = (re) => plainHtml((clean.match(re) || [])[1] || '');
+  const wantCanonical = SITE + (code === 'bg' ? '/' : '/en/');
+  if (head(/<html lang="([^"]+)">/) !== code) say(`${name}: <html lang> is not ${code}`);
+  if (head(/<title>([^<]*)</) !== META[code].title) say(`${name}: title is not META.${code}.title`);
+  if (head(/<meta name="description" content="([^"]*)"/) !== META[code].desc) say(`${name}: description is not META.${code}.desc`);
+  if (head(/<link rel="canonical" href="([^"]*)">/) !== wantCanonical) say(`${name}: canonical is not ${wantCanonical}`);
+  if ((clean.match(/rel="canonical"/g) || []).length !== 1) say(`${name}: expected exactly one canonical link`);
+  if (head(/<meta property="og:url" content="([^"]*)"/) !== wantCanonical) say(`${name}: og:url does not equal its canonical`);
+  if (head(/<meta property="og:title" content="([^"]*)"/) !== META[code].title) say(`${name}: og:title is not its title`);
+  if (head(/<meta property="og:description" content="([^"]*)"/) !== META[code].desc) say(`${name}: og:description is not its description`);
+  if (head(/<meta property="og:locale" content="([^"]*)"/) !== langLocale) say(`${name}: og:locale is not ${langLocale}`);
+  if (head(/<meta property="og:locale:alternate" content="([^"]*)"/) !== otherLocale) say(`${name}: og:locale:alternate is not ${otherLocale}`);
+  if (head(/<meta property="og:image:alt" content="([^"]*)"/) !== META[code].title) say(`${name}: og:image:alt is not its title`);
+  for (const [hl, path] of [['bg', '/'], ['en', '/en/'], ['x-default', '/']]) {
+    const found = head(new RegExp(`<link rel="alternate" hreflang="${hl}" href="([^"]*)">`));
+    if (found !== SITE + path) say(`${name}: hreflang ${hl} points at ${found}, want ${SITE + path}`);
+  }
+  const ld2 = JSON.parse((clean.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+  const appNode = (ld2['@graph'] || []).find((p) => p['@type'] === 'SoftwareApplication') || {};
+  if (appNode.description !== META[code].desc) say(`${name}: JSON-LD SoftwareApplication description is not in ${code}`);
+  const faq = (ld2['@graph'] || []).find((p) => p['@type'] === 'FAQPage') || { mainEntity: [] };
+  (faq.mainEntity || []).forEach((q, i) => {
+    if (q.name !== texts[`faq.q${i + 1}`] || q.acceptedAnswer.text !== texts[`faq.a${i + 1}`]) say(`${name}: FAQ ${i + 1} in JSON-LD is not in ${code}`);
+  });
+  // The full-size link of every screen must lead to that language's image, both before and after JavaScript.
+  for (const [, openTag, contents] of clean.matchAll(/(<a class="zoom[^"]*"[^>]*>)([\s\S]*?)<\/a>/g)) {
+    const href = (openTag.match(/href="([^"]*)"/) || [])[1] || '';
+    const image = (contents.match(/<img[^>]*src="([^"]*)"/) || [])[1] || '';
+    if (!href || href.replace(/^\//, '') !== image.replace(/^\//, '')) say(`${name}: screen link ${href} differs from screen image ${image}`);
+  }
+  for (const m of clean.matchAll(/<div class="lang"[^>]*>([\s\S]*?)<\/div>/g)) {
+    if (!m[1].includes('href="/"') || !m[1].includes('href="/en/"')) say(`${name}: a language switcher is not real links to / and /en/`);
+  }
+  if (/\sdata-lang="/.test(clean)) say(`${name}: still has a button-based language switch (data-lang)`);
+  if (/navigator\.language|__symLang/.test(clean)) say(`${name}: still decides language from the browser`);
+  if (!/html:not\(\.sym-boot\) \.right \.lang\{display:flex\}/.test(css)) say(`${name}: CSS must keep a language switcher visible without JavaScript (including on phones)`);
+  if (code === 'en') {
+    for (const m of clean.matchAll(/\s(?:src|href|srcset)="(assets\/[^"]*)"/g)) say(`${name}: relative asset path ${m[1]} would break under /en/`);
+    for (const m of clean.matchAll(/\sdata-ia="([^"]*)"/g)) {
+      // After generation the initial values are English; make sure data-ia keys themselves are untouched.
+      for (const pair of m[1].split(' ')) if (!/^[a-z-]+:[a-z0-9.]+$/i.test(pair)) say(`${name}: malformed data-ia pair ${pair}`);
+    }
+  }
+}
+if (/localStorage\.getItem\('sym-lang'\)|navigator\.languages|window\.I18N\[next\]/.test(app)) say('app.js still swaps language from storage or browser language');
+
+// sitemap and old-link redirects agree with the two addresses
+const sitemap = read('sitemap.xml');
+if (!sitemap.includes('<loc>' + SITE + '/</loc>') || !sitemap.includes('<loc>' + SITE + '/en/</loc>')) say('sitemap.xml does not list both / and /en/');
+if (!sitemap.includes('hreflang="en" href="' + SITE + '/en/"')) say('sitemap.xml hreflang="en" does not point at /en/');
+if (sitemap.includes('?lang=en')) say('sitemap.xml still lists ?lang=en');
+const redirects = read('_redirects');
+if (!/^\/\s+lang=en\s+\/en\/\s+301\s*$/m.test(redirects)) say('_redirects has no "/ lang=en /en/ 301" rule (query parameter in its own matcher field)');
 
 if (problems.length) {
   console.error(problems.map((text) => `- ${text}`).join('\n'));

@@ -80,9 +80,9 @@ header nav a:hover{color:var(--bright)}
 .btn.menu{display:none}
 .right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .lang:not([hidden]){display:flex}
-.lang button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;border-radius:8px;font:400 13px var(--mono);color:var(--dim);cursor:pointer}
-.lang button[aria-pressed=true]{color:var(--cyan)}
-.lang button:hover{background:var(--hover)}
+.lang .lang-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;margin:0;border:0;border-bottom:0;background:none;border-radius:8px;font:400 13px var(--mono);font-size:13px;color:var(--dim);text-decoration:none;cursor:pointer}
+.lang .lang-link[aria-current=true]{color:var(--cyan)}
+.lang .lang-link:hover{background:var(--hover)}
 
 /* hero */
 .hero{padding:clamp(40px,5.2vw,76px) 0 clamp(56px,6vw,88px);overflow:hidden}
@@ -346,7 +346,7 @@ h2.narrow{max-width:24ch}
 /* Full Bulgarian navigation and content if scripts are disabled or app.js fails to load. */
 html:not(.sym-boot){scroll-padding-top:16px}
 html:not(.sym-boot) header{position:static;padding-bottom:12px}
-html:not(.sym-boot) header .wrap,html:not(.sym-boot) header nav{display:flex;flex-wrap:wrap}
+html:not(.sym-boot) header .wrap,html:not(.sym-boot) header nav,html:not(.sym-boot) .right{display:flex;flex-wrap:wrap}
 html:not(.sym-boot) .right .btn:not(.menu){display:inline-flex}
-html:not(.sym-boot) .right .lang,html:not(.sym-boot) .btn.menu,html:not(.sym-boot) .kinds{display:none}
+html:not(.sym-boot) .btn.menu,html:not(.sym-boot) .kinds{display:none}html:not(.sym-boot) .right .lang{display:flex}
 html:not(.sym-boot) .kind{display:block}

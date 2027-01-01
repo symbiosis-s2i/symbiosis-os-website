@@ -4,61 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<!-- Which language to open in, decided before the first paint so nobody sees the other one flash by.
-     In order: ?lang= in the address, the language this visitor chose last time, then the browser's
-     own language: Bulgarian when it is Bulgarian, English for everyone else. The page text in this
-     file is Bulgarian; app.js swaps it to English when this says so.
-     Search engines and link previews read the page with an English browser. Without ?lang= they get the
-     page as it is written here, in Bulgarian, so the plain address is indexed in one language and
-     ?lang=en in the other. Each of the two addresses names itself as the canonical one. -->
-<script>
-(function () {
-  var lang = null, auto = false;
-  // "Cubot" is a phone, not a robot
-  var robot = /(?:^|[^u])bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent || '');
-  try {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'en' || q === 'bg') lang = q;
-  } catch (e) { /* old browser: fall through */ }
-  var canonical = document.createElement('link');
-  canonical.rel = 'canonical';
-  canonical.href = 'https://symbiosis.sell2inspire.agency/' + (lang === 'en' ? '?lang=en' : '');
-  document.head.appendChild(canonical);
-  if (robot && lang) auto = true;
-  if (!lang && robot) { lang = 'bg'; auto = true; }
-  if (!lang) {
-    try {
-      var saved = localStorage.getItem('sym-lang');
-      if (saved === 'en' || saved === 'bg') lang = saved;
-    } catch (e) { /* private mode */ }
-  }
-  if (!lang) {
-    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    lang = /^bg(-|$)/i.test(prefs[0] || '') ? 'bg' : 'en';
-    auto = true;
-  }
-  document.documentElement.classList.add('sym-boot');
-  window.__symLang = lang;
-  window.__symLangAuto = auto;
-  if (lang === 'en') {
-    // Avoid loading Bulgarian fonts and lazy screenshots just before swapping them out.
-    document.documentElement.setAttribute('data-boot', 'en');
-    // Keep the original text available even if a script stalls.
-    setTimeout(function () { document.documentElement.removeAttribute('data-boot'); }, 1500);
-  }
-})();
-</script>
-<style>
-html[data-boot] body { display: none; }
-</style>
+<!-- One address, one language: / is Bulgarian, /en/ is English. Neither switches itself by browser language. -->
 
 <title>Symbiosis OS - AI платформа за видео, продажби и клиенти | Sell 2 Inspire</title>
 <meta name="description" content="Видео с AI, кампанийни страници, клиенти, оферти, проекти и финанси в една система. Водещите AI модели са вградени, без отделни абонаменти.">
 
 <!-- The script above writes the canonical address (it depends on ?lang=); this one is for a reader without scripts. -->
-<noscript><link rel="canonical" href="https://symbiosis.sell2inspire.agency/"></noscript>
+<link rel="canonical" href="https://symbiosis.sell2inspire.agency/">
 <link rel="alternate" hreflang="bg" href="https://symbiosis.sell2inspire.agency/">
-<link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/?lang=en">
+<link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/en/">
 <link rel="alternate" hreflang="x-default" href="https://symbiosis.sell2inspire.agency/">
 
 <meta property="og:type" content="website">
@@ -195,8 +149,8 @@ html[data-boot] body { display: none; }
 <a class="skip" href="#top" data-i="a11y.skip">Към съдържанието</a>
 <header><div class="wrap"><a class="brand" href="#top"><img src="assets/img/symbiosis-mark.webp" alt="" width="28" height="28">Symbiosis OS</a><span class="by" data-i="n.by">от Sell 2 Inspire</span>
 <nav aria-label="Основно меню" data-ia="aria-label:aria.primary"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#faq" data-i="nav.faq">Въпроси</a></nav>
-<div class="right"><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-pressed="true">BG</button><button type="button" data-lang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en" aria-pressed="false">EN</button></div><a class="btn ghost small login" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><a class="btn small ask" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><button type="button" class="btn ghost small menu" aria-expanded="false" aria-controls="menu" data-i="aria.menu">Меню</button></div></div>
-<div id="menu" class="panel" hidden><div class="wrap"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#industries" data-i="nav.industries">Индустрии</a><a href="#faq" data-i="nav.faq">Въпроси</a><a class="btn" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/try" target="_blank" rel="noopener" data-i="n.cta.demo">Разгледайте демото</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/paid" target="_blank" rel="noopener" data-i="nav.trial">Платен пробен период</a><a class="" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><button type="button" data-lang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-pressed="true">BG</button><button type="button" data-lang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en" aria-pressed="false">EN</button></div></div></div></header>
+<div class="right"><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><a class="lang-link" href="/" hreflang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-current="true">BG</a><a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en">EN</a></div><a class="btn ghost small login" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><a class="btn small ask" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><button type="button" class="btn ghost small menu" aria-expanded="false" aria-controls="menu" data-i="aria.menu">Меню</button></div></div>
+<div id="menu" class="panel" hidden><div class="wrap"><a href="#story" data-i="n.nav.how">Как работи</a><a href="#faces" data-i="n.nav.video">Видео</a><a href="#search" data-i="nav.aisearch">AI търсене</a><a href="#inside" data-i="nav.features">Функции</a><a href="#industries" data-i="nav.industries">Индустрии</a><a href="#faq" data-i="nav.faq">Въпроси</a><a class="btn" href="https://symbiosis-os.sell2inspire.agency/request-access" target="_blank" rel="noopener" data-i="cta.primary">Заявете достъп</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/try" target="_blank" rel="noopener" data-i="n.cta.demo">Разгледайте демото</a><a class="" href="https://symbiosis-os.sell2inspire.agency/demo/paid" target="_blank" rel="noopener" data-i="nav.trial">Платен пробен период</a><a class="" href="https://symbiosis-os.sell2inspire.agency/auth" target="_blank" rel="noopener" data-i="nav.login">Вход</a><div class="lang" role="group" aria-label="Език" data-ia="aria-label:aria.language"><a class="lang-link" href="/" hreflang="bg" lang="bg" aria-label="BG, български" data-ia="aria-label:aria.bg" aria-current="true">BG</a><a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="EN, English" data-ia="aria-label:aria.en">EN</a></div></div></div></header>
 <main id="top" tabindex="-1">
 
 <section class="hero"><div class="wrap"><div class="hero-copy">

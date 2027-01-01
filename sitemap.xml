@@ -3,13 +3,13 @@
   <url>
     <loc>https://symbiosis.sell2inspire.agency/</loc>
     <xhtml:link rel="alternate" hreflang="bg" href="https://symbiosis.sell2inspire.agency/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://symbiosis.sell2inspire.agency/"/>
   </url>
   <url>
-    <loc>https://symbiosis.sell2inspire.agency/?lang=en</loc>
+    <loc>https://symbiosis.sell2inspire.agency/en/</loc>
     <xhtml:link rel="alternate" hreflang="bg" href="https://symbiosis.sell2inspire.agency/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://symbiosis.sell2inspire.agency/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://symbiosis.sell2inspire.agency/"/>
   </url>
 </urlset>

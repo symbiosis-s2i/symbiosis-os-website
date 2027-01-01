@@ -16,7 +16,9 @@ section or a file that is not there, a letter the serif does not have.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page, Bulgarian in the markup so it reads and indexes without JavaScript |
+| `index.html` | The Bulgarian page at `/`, in Bulgarian in the markup |
+| `en/index.html` | The English page at `/en/`, made by `scripts/build-en.mjs` from `index.html` and `i18n.js` |
+| `_redirects` | Netlify: `/?lang=en` goes to `/en/` (301, `lang=en` as its own matcher field) |
 | `styles.css` | Fonts, colours, layout, breakpoints and the motion |
 | `app.js` | Language, menu, the hero's video line, the line of the story, the industry buttons |
 | `i18n.js` | Bulgarian and English: every `data-i` (text) and `data-ia` (attribute) of the markup |
@@ -29,18 +31,22 @@ section or a file that is not there, a letter the serif does not have.
 
 ## Language
 
-Bulgarian is the markup default; `app.js` swaps to English. In order: `?lang=` in the address, the language the visitor
-chose last time, then the browser's own language. The switch in the header writes `?lang=` into the address, so a copied
-link opens in the same language.
+Two static addresses, one language each, readable with JavaScript off: `/` is Bulgarian (`index.html`) and `/en/` is
+English (`en/index.html`). Neither redirects by browser language. The language switcher is real links to `/` and `/en/`,
+visible on desktop and phone with or without JavaScript, so it needs no script. Both pages carry matching `hreflang="bg"`
+(`/`), `hreflang="en"` (`/en/`) and `hreflang="x-default"` (`/`) links.
 
-Search engines read pages with an English browser. The script at the top of `index.html` gives them the plain address in
-Bulgarian and `?lang=en` in English, each with its own canonical address, so both languages can be found.
+`en/index.html` is made from `index.html` and the English texts in `i18n.js` (titles and descriptions from `META` in
+`app.js`): `node scripts/build-en.mjs`. `scripts/check.mjs` fails when it differs from that output, or when metadata,
+canonical, alternates, JSON-LD or switcher links disagree. Old `/?lang=en` links go to `/en/` by the 301 rule in `_redirects`
+(in `_redirects` a query parameter is its own matcher field: `/  lang=en  /en/  301`). Plain `python3 -m http.server` does not
+read `_redirects`, so on a local server without Netlify routing open `/en/` directly.
 
 ## Things worth knowing before editing
 
 - **Text lives in two places.** Bulgarian is in `index.html` and in `i18n.js`; English only in `i18n.js`. The title and the
   description are also in `META` in `app.js`, and the questions also in the structured data at the top of `index.html`.
-  `scripts/check.mjs` compares them.
+  `scripts/check.mjs` compares them. Never edit `en/index.html` by hand: run `node scripts/build-en.mjs`.
 - **`data-ia` holds one or more `attribute:key` pairs**, separated by a space. The app's screens differ by language, so their
   `src`, `srcset` and (where it differs) `height` are texts in `i18n.js` too.
 - **It looks like the app on purpose.** Colours, fonts and shapes are those of the app's dark theme (`:root` in `styles.css`):
