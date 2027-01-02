@@ -234,8 +234,8 @@ h1 span+span{margin-top:.3em}
 .index{margin-top:20px;border-top:1px solid var(--line)}
 .index>div{display:grid;grid-template-columns:minmax(0,var(--at)) minmax(0,1fr);gap:24px var(--gap);padding:18px 0;border-bottom:1px solid var(--line)}
 .index dt{position:relative;padding-left:1.75rem;font-weight:500;color:var(--bright)}
-/* the logo as the point before each group */
-.index dt::before{content:'';position:absolute;left:0;top:.2375rem;width:1.125rem;height:1.125rem;background:url('assets/img/symbiosis-mark.webp') center/contain no-repeat}
+/* the white symbol of the logo, without its ball, as the point before each group; a mask, so that it takes the colour of the words */
+.index dt::before{content:'';position:absolute;left:0;top:.2375rem;width:1.125rem;height:1.125rem;background:var(--bright);-webkit-mask:url('assets/img/symbiosis-glyph.svg') center/contain no-repeat;mask:url('assets/img/symbiosis-glyph.svg') center/contain no-repeat}
 .index dd{color:var(--dim);text-wrap:pretty}
 
 /* AI search */
@@ -458,6 +458,7 @@ html:not(.sym-boot) .kinds p{padding-bottom:16px}
   .lang-link[aria-current=true]{text-decoration:underline}
   .sym-boot .kinds .on{border-color:Highlight}
   .plan .mix,.plan .legend span::before{forced-color-adjust:none}
+  .index dt::before{forced-color-adjust:none;background:CanvasText}
 }
 /* On paper or saved as a PDF: dark letters on white, every text open, nothing to press. */
 @media print{

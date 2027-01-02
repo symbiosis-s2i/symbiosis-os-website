@@ -28,7 +28,7 @@ language switcher that marks the wrong language.
 | `_redirects` | Netlify: `/?lang=en` goes to `/en/` (301, `lang=en` as its own matcher field) |
 | `_headers` | Security and cache headers. Netlify reads it; another server needs the same lines in its own settings |
 | `assets/fonts/` | Unbounded and Manrope (the app's own fonts), Latin and Cyrillic, with their licence |
-| `assets/img/` | 3 portraits, the mark, the icons, and `share-3.jpg` (1200 x 630, shown when a link is shared) |
+| `assets/img/` | 3 portraits, the mark and its symbol alone, the icons, and `share-3.jpg` (1200 x 630, shown when a link is shared) |
 | `assets/img/app/` | The app's home screen, `home-<width>-<language>.webp`: the same screen photographed at four widths |
 
 ## The order of the page
@@ -40,7 +40,7 @@ language switcher that marks the wrong language.
    videos in a campaign. The sample campaign is drawn after the app's planner; the sentence in its chat is the planner's own
    suggestion. Say only what the editor and the planner do today.
 5. `#day`: the app's home screen.
-6. `#ten` and `#inside`: ten apps become one, and the whole list of what is included, each group marked with the logo.
+6. `#ten` and `#inside`: ten apps become one, and the whole list of what is included, each group marked with the logo's white symbol.
 7. `#search`: the AI search audit. It is the last of the product sections on purpose: a visitor has to know what the
    platform is before a question about being found by AI means anything.
 8. `#industries`, `#start`, `#faq`, `#contact`: for whom it is, how it starts, questions, the last call.
