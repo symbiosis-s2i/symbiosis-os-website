@@ -411,7 +411,8 @@ footer a:hover{color:var(--bright)}
   .ten li{height:2.25rem;font-size:.9375rem}
   .ten svg{height:22.5rem}
   .one{display:contents}
-  .one p{grid-column:1/-1;margin-top:16px;text-align:right}
+  .one p{grid-column:1/-1;margin-top:64px;text-align:left}
+  .ten+#inside{margin-top:20px}
 }
 @media (max-width:35em){
   /* a picture of the app taken on a phone runs from edge to edge, so that its small type is as large as it can be */
