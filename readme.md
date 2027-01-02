@@ -36,11 +36,14 @@ language switcher that marks the wrong language.
 1. The hero: what Symbiosis OS is, and one picture that shows it, a video that goes on as the client's record.
 2. `#story`: one deal from the video to the money, in six steps with the same client.
 3. `#faces`: the avatars that speak in such videos.
-4. `#day`: the app's home screen.
-5. `#ten` and `#inside`: ten apps become one, and the whole list of what is included.
-6. `#search`: the AI search audit. It is the last of the product sections on purpose: a visitor has to know what the
+4. `#edit`: the other half of video, AI editing of the clips the visitor films, and the split between filmed and AI
+   videos in a campaign. The sample campaign is drawn after the app's planner; the sentence in its chat is the planner's own
+   suggestion. Say only what the editor and the planner do today.
+5. `#day`: the app's home screen.
+6. `#ten` and `#inside`: ten apps become one, and the whole list of what is included, each group marked with the logo.
+7. `#search`: the AI search audit. It is the last of the product sections on purpose: a visitor has to know what the
    platform is before a question about being found by AI means anything.
-7. `#industries`, `#start`, `#faq`, `#contact`: for whom it is, how it starts, questions, the last call.
+8. `#industries`, `#start`, `#faq`, `#contact`: for whom it is, how it starts, questions, the last call.
 
 Each thing is said once, and the menu names the sections in this order. Before adding a section, check that no other one
 answers the same question.
