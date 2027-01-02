@@ -1,0 +1,144 @@
+/* The four inner pages (scripts/pages/). Colours, type, panels, buttons, header and footer are those of styles.css, which is
+   loaded first; here is only what the home page does not have. The same breakpoints, in em. */
+header nav a[aria-current]{color:var(--bright)}
+.panel a[aria-current=page]{color:var(--cyan)}
+
+/* The first section: the headline stands at the left, its picture or text beside it. No motion here, that is the home page's. */
+.top{padding:clamp(40px,5.2vw,76px) 0 clamp(56px,6vw,88px)}
+.top h1{max-width:20ch;font-size:clamp(1.6rem,3.4vw,2.9rem)}
+.top .two-col{--at:46%;align-items:center}
+.top .lead{margin-top:22px}
+.words-only .two-col{--at:41.5%;align-items:start}
+.words-only .lead{margin-top:0}
+.plain .lead:first-child{margin-top:0}
+.index.lower{margin-top:clamp(36px,4vw,56px)}
+.index dt a,.all dt a,.ways a{text-underline-offset:4px;text-decoration-color:var(--line2)}
+.index dt a:hover,.all dt a:hover,.ways a:hover{text-decoration-color:currentColor}
+
+/* video: one shot in three formats, all as high as their shape makes them at one width unit */
+.ratios ul{display:grid;grid-template-columns:16fr 9fr;grid-template-rows:auto auto;gap:16px}
+.ratios .still{height:auto}
+.ratios .flat .still{aspect-ratio:16/9}
+.ratios .even{align-self:end}
+.ratios .even .still{width:62%;aspect-ratio:1}
+.ratios .even img{object-position:64% 50%}
+.ratios .high img{object-position:66% 50%}
+.ratios .high{grid-column:2;grid-row:1/3}
+.ratios .high .still{aspect-ratio:9/16}
+.ratios li>span{display:block;margin-top:8px;font-size:.875rem;color:var(--dim)}
+.ratios .say{left:6%;right:6%;bottom:7%;font-size:clamp(.8125rem,1.3vw,1.0625rem);line-height:1.5}
+.ratios .say span{display:inline-block}
+.ratios figcaption{margin-top:16px;font-size:.9375rem;color:var(--dim)}
+
+.cast{border-top:1px solid var(--line)}
+.cast li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cast img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 14%;border:1px solid var(--line2);border-radius:12px}
+.cast .from+p{margin-top:8px;color:var(--dim)}
+
+/* video: the words of a clip with what the editor cuts, and its tracks */
+.cut .words{font-size:1.0625rem;line-height:1.7;color:var(--bright)}
+.cut s{color:var(--dim);text-decoration-color:var(--warm)}
+.tracks{display:grid;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.tracks li{position:relative;height:26px;margin-left:7.5rem;border-radius:5px;background:var(--surface)}
+.tracks span{position:absolute;right:100%;top:0;width:7.5rem;font-size:.875rem;line-height:26px;color:var(--dim)}
+.tracks i{position:absolute;top:3px;bottom:3px;left:var(--a);width:calc(var(--b) - var(--a));border-radius:3px;background:var(--fill)}
+.tracks .over{background:var(--cyan)}
+.tracks .text{background:repeating-linear-gradient(90deg,var(--soft) 0 34px,transparent 34px 40px);opacity:.75}
+.tracks .tune{background:rgba(77,215,164,.5)}
+.cut .chat{margin-top:20px}
+
+/* steps in order; the number is the place in the order */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px var(--gap);margin-top:36px;counter-reset:step}
+.path li{padding-top:16px;border-top:1px solid var(--line2);counter-increment:step}
+.path li::before{content:counter(step);display:block;margin-bottom:10px;font:500 1.0625rem/1.4 var(--head);color:var(--soft)}
+.path p{margin-top:8px;color:var(--dim);text-wrap:pretty}
+.path.one-row{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+
+/* AI search: the numbered answer, the check of a page */
+.answer ol{list-style:decimal;padding-left:1.35rem}
+.answer li+li{margin-top:8px}
+.answer li{color:var(--dim)}
+.answer li b{color:var(--fg)}
+.answer .you,.answer .you b{color:var(--bright)}
+.answer .you b{padding:1px 7px 2px;border-radius:5px;background:var(--fill)}
+.answer .more{margin-top:16px}
+.ready li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.ready li:first-child{padding-top:0;border-top:0}
+.ready li:last-child{padding-bottom:0}
+.ready b{color:var(--bright)}
+.ready span{color:var(--warm)}
+.ready .ok span{color:var(--ok)}
+
+/* features: the name of the group stays in sight while its list goes by */
+.jump{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:28px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--bright);text-underline-offset:5px;text-decoration-color:var(--line2)}
+.jump a:hover{text-decoration-color:currentColor}
+.group{padding:0 0 clamp(44px,5vw,68px)}
+.group .two-col{padding-top:28px;--at:30%}
+.group .two-col::before{content:'';grid-column:1/-1;height:1px;margin-bottom:-12px;background:var(--line)}
+.stay{position:sticky;top:108px}
+.stay h2{font-size:clamp(1.3rem,2.2vw,1.75rem)}
+.stay .lead{margin-top:10px;font-size:1rem}
+.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.all dt{font-size:1.0625rem;font-weight:500;color:var(--bright)}
+.all dd{margin-top:4px;color:var(--dim);text-wrap:pretty}
+
+/* start: what is needed from the visitor beside each step */
+.story{margin-top:36px}
+.story>.drawn{list-style:none}
+.step>aside{margin-left:var(--gap);padding-top:2px}
+.step h4{margin:0;font-weight:500;font-size:.9375rem;color:var(--dim)}
+.step h4+p{margin-top:6px;max-width:42ch;color:var(--bright);text-wrap:pretty}
+.ways{border-top:1px solid var(--line)}
+.ways li{padding:18px 0;border-bottom:1px solid var(--line)}
+.ways p{margin-top:6px;max-width:62ch;color:var(--dim)}
+
+@media (max-width:73.75em){
+  .path{gap:32px 28px}
+  .words-only .two-col{--at:38%}
+}
+@media (max-width:63.9375em){
+  .all{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:56.25em){
+  .top h1{font-size:clamp(1.9rem,5.2vw,2.6rem)}
+  .ratios{max-width:36rem}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stay{position:static}
+  .group .two-col{gap:20px}
+  .group .two-col::before{margin-bottom:0}
+  .step>aside{margin:16px 0 0 28px}
+}
+@media (max-width:35em){
+  .top h1{font-size:clamp(1.45rem,7vw,2.1rem)}
+  .path,.path.one-row{grid-template-columns:minmax(0,1fr);gap:22px}
+  .path li{display:grid;grid-template-columns:1.75rem minmax(0,1fr)}
+  .path li>p{grid-column:2}
+  .path li::before{margin:0}
+  .jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .cast li{grid-template-columns:5rem minmax(0,1fr);gap:16px;align-items:start}
+  .ratios ul{gap:12px}
+  .tracks li,.tracks span{--w:6.5rem}
+  .tracks li{margin-left:var(--w)}
+  .tracks span{width:var(--w)}
+}
+@media (max-width:22.4375em){
+  .posts li{grid-template-columns:minmax(0,1fr)}
+  .posts em{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
+}
+@media (max-width:19.9375em){
+  .jump,.cast li,.ratios ul{grid-template-columns:minmax(0,1fr)}
+  .ratios .high{grid-column:auto;grid-row:auto}
+  .ratios .high .still{width:62%}
+  .tracks li{height:auto;min-height:26px;margin:0 0 4px;background:none;padding-top:calc(1.5em + 24px)}
+  .tracks span{position:absolute;right:auto;left:0;top:0;width:auto}
+  .tracks i{top:auto;bottom:0;height:20px}
+}
+@media (forced-colors:active){
+  .tracks i,.tracks li,.answer .you b{forced-color-adjust:none}
+}
+@media print{
+  .stay{position:static}
+  .jump{display:none}
+  .path li,.all>div,.step,.cast li{break-inside:avoid}
+}

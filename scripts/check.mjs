@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildEn, loadInputs, SITE } from './build-en.mjs';
+import { buildPages } from './build-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(root, name), 'utf8');
@@ -148,9 +149,44 @@ if (!sitemap.includes(`hreflang="en" href="${SITE}/en/"`)) say('sitemap.xml href
 if (/\?lang=/.test(sitemap + notFound)) say('sitemap.xml or 404.html still uses ?lang=');
 if (!/^\/\s+lang=en\s+\/en\/\s+301\s*$/m.test(read('_redirects'))) say('_redirects has no "/ lang=en /en/ 301" rule (query parameter in its own matcher field)');
 
+// 7. The inner pages (scripts/pages/): each on disk is what build-pages.mjs makes, and what it points at is there. Their two
+//    languages come from one template, so a text missing in one of them already stops the build.
+const inner = buildPages();
+const pageFiles = new Map([['/', html], ['/en/', enHtml], ...inner.map(({ path, html: doc }) => ['/' + path.replace('index.html', ''), doc])]);
+const idsOf = (doc) => [...withoutComments(doc).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+const titles = new Set();
+const innerCss = read('pages.css');
+for (const { path, slug, lang, html: doc } of inner) {
+  if (!existsSync(join(root, path)) || read(path) !== doc) say(`${path} is not what scripts/build-pages.mjs makes (run: node scripts/build-pages.mjs)`);
+  const own = idsOf(doc);
+  for (const id of own) if (own.indexOf(id) !== own.lastIndexOf(id)) say(`${path}: #${id} is there twice`);
+  for (const [, href] of doc.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    if (/^(https:|mailto:)/.test(href)) continue;
+    const [address, id] = href.split('#');
+    if (address && !address.startsWith('/')) say(`${path}: ${href} must start with /`);
+    else if (address && address.endsWith('/') ? !pageFiles.has(address) : address && !existsSync(join(root, address))) say(`${path}: ${href} is not there`);
+    else if (id && !idsOf(address ? pageFiles.get(address) : doc).includes(id)) say(`${path}: ${href} leads to a section that is not there`);
+    if (address.endsWith('/') && lang === 'en' && !address.startsWith('/en/') && address !== `/${slug}/`) say(`${path}: ${href} leaves the English pages`);
+  }
+  const words = plain(withoutComments(doc).replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '\n'));
+  const sign = words.replace(/[©®™]/g, '').match(/.*(?:[·•→—]|\p{Extended_Pictographic}).*/u);
+  if (sign) say(`${path}: a dot, an arrow, an em dash or an emoji in "${sign[0].trim()}"`);
+  if (lang === 'en' && /[а-я]/i.test(words)) say(`${path}: Bulgarian letters on the English page: "${words.match(/.*[а-я].*/i)[0].trim()}"`);
+  const title = doc.match(/<title>([^<]*)</)[1];
+  if (titles.has(title)) say(`${path}: another page has the title "${title}"`);
+  titles.add(title);
+  const desc = plain(doc.match(/<meta name="description" content="([^"]*)"/)[1]);
+  if (desc.length > 170) say(`${path}: the description is ${desc.length} characters, a search engine cuts it`);
+  if ((doc.match(/<h1/g) || []).length !== 1) say(`${path}: expected one h1`);
+  if (!sitemap.includes(`<loc>${SITE}/${path.replace('index.html', '')}</loc>`)) say(`sitemap.xml does not list /${path.replace('index.html', '')}`);
+}
+for (const [rule, value, unit] of innerCss.matchAll(/font(?:-size)?:[^;}]*?(\d*\.?\d+)(rem|px)/g)) {
+  if (Number(value) * (unit === 'rem' ? 16 : 1) < 13) say(`pages.css: "${rule}" is below 13px`);
+}
+
 if (problems.length) {
   console.error(problems.map((text) => `- ${text}`).join('\n'));
   console.error(`\n${problems.length} to fix.`);
   process.exit(1);
 }
-console.log(`Everything matches: ${Object.keys(bg).length} texts in two languages, ${ids.size} sections and targets, ${files.size - 2} files.`);
+console.log(`Everything matches: ${Object.keys(bg).length} texts in two languages, ${ids.size} sections and targets, ${files.size - 2} files, ${inner.length} inner pages.`);

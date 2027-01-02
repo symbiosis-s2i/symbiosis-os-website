@@ -271,7 +271,17 @@ window.I18N = {
     "foot.privacy": "Поверителност",
     "foot.terms": "Условия",
     "foot.dpa": "Обработка на данни",
-    "foot.report": "Сигнал за съдържание"
+    "foot.report": "Сигнал за съдържание",
+    "foot.moves": "Движение на фона",
+    "aria.pages": "Страници на сайта",
+    "foot.video": "Видео студио",
+    "foot.ai": "AI търсене",
+    "foot.features": "Всички функции",
+    "foot.start": "Как започваме",
+    "foot.href.video": "/video/",
+    "foot.href.ai": "/ai-search/",
+    "foot.href.features": "/features/",
+    "foot.href.start": "/start/"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -528,6 +538,16 @@ window.I18N = {
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
     "foot.dpa": "Data processing",
-    "foot.report": "Report content"
+    "foot.report": "Report content",
+    "foot.moves": "Background motion",
+    "aria.pages": "Pages of the site",
+    "foot.video": "Video studio",
+    "foot.ai": "AI search",
+    "foot.features": "All features",
+    "foot.start": "How we start",
+    "foot.href.video": "/en/video/",
+    "foot.href.ai": "/en/ai-search/",
+    "foot.href.features": "/en/features/",
+    "foot.href.start": "/en/start/"
   }
 };
