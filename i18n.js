@@ -277,7 +277,11 @@ window.I18N = {
     "foot.video": "Видео студио",
     "foot.ai": "AI търсене",
     "foot.features": "Всички функции",
-    "foot.start": "Как започваме"
+    "foot.start": "Как започваме",
+    "foot.href.video": "/video/",
+    "foot.href.ai": "/ai-search/",
+    "foot.href.features": "/features/",
+    "foot.href.start": "/start/"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -540,6 +544,10 @@ window.I18N = {
     "foot.video": "Video studio",
     "foot.ai": "AI search",
     "foot.features": "All features",
-    "foot.start": "How we start"
+    "foot.start": "How we start",
+    "foot.href.video": "/en/video/",
+    "foot.href.ai": "/en/ai-search/",
+    "foot.href.features": "/en/features/",
+    "foot.href.start": "/en/start/"
   }
 };
