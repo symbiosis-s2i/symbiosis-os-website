@@ -83,8 +83,13 @@ Old `/?lang=en` links go to `/en/` by the 301 rule in `_redirects` (there a quer
   The home screen is a photograph of the app's demo. When the app changes its look, take it again in both languages at the four
   widths (344, 480, 720 and 960 px). The `<source media>` lines in `index.html` choose between them, so a phone shows the app
   as it is on a phone.
-- **Motion happens once.** The hero plays for under five seconds and stops; the line of the story follows the scroll. With
-  reduced motion both are simply finished. Do not add a loop: a page that moves by itself needs a button that stops it.
+- **The hero plays once**, for under five seconds. The line of the story and the ten threads follow the scroll: the threads
+  grow from the names to the logo and carry lights to it while the page is scrolled. With reduced motion they are all simply
+  finished.
+- **The ground is the symbol of the logo**, its two parts as bundles of fine lines with the diamond between them (`startGround`
+  in `app.js`, a canvas; the corners are those of `symbiosis-glyph.svg`). The parts are far apart at the top and become the
+  symbol at the end of the page. A light moves slowly along the lines, so the footer has the switch that stops it; with reduced
+  motion it stands still. Keep it faint: it runs behind text. Add no other loop.
 
 ## On every screen
 

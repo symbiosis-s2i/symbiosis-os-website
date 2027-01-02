@@ -271,7 +271,8 @@ window.I18N = {
     "foot.privacy": "Поверителност",
     "foot.terms": "Условия",
     "foot.dpa": "Обработка на данни",
-    "foot.report": "Сигнал за съдържание"
+    "foot.report": "Сигнал за съдържание",
+    "foot.moves": "Движение на фона"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -528,6 +529,7 @@ window.I18N = {
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
     "foot.dpa": "Data processing",
-    "foot.report": "Report content"
+    "foot.report": "Report content",
+    "foot.moves": "Background motion"
   }
 };
