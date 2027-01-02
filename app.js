@@ -1,5 +1,5 @@
-/* Symbiosis OS landing page: the menu, the line of the story, the ten threads, the ground with the symbol, the list of
-   industries and the old links. No libraries.
+/* Symbiosis OS website: the menu, the line of the story, the ten threads, the ground with the symbol, the list of
+   industries and the old links. No libraries. The inner pages load it too; what a page does not have is left out.
    The page is complete without this file: the head adds "sym-boot", and the last script of the page takes it back when this
    one did not finish. */
 (function () {
@@ -43,7 +43,7 @@
   /* ---------- the line of the story ---------- */
 
   var story = document.querySelector('.story');
-  var steps = story.querySelectorAll('.step');
+  var steps = document.querySelectorAll('.story .step'); // the inner pages have a story only on /start/
 
   function draw() {
     var box = story.getBoundingClientRect();
@@ -54,7 +54,7 @@
 
   if (reduceMotion) {
     each(steps, function (step) { step.classList.add('on'); });
-  } else {
+  } else if (story) {
     var waiting = false;
     var later = function () {
       if (waiting) return;
@@ -348,12 +348,13 @@
     features: 'inside', more: 'inside', modules: 'inside', process: 'start' };
 
   function followOldAnchor() {
-    if (location.hash === '#ai') {
-      document.getElementById('ai').open = true;
+    var answer = document.getElementById('ai');
+    if (location.hash === '#ai' && answer) {
+      answer.open = true;
       return;
     }
     var id = MOVED[location.hash.slice(1)];
-    if (typeof id !== 'string') return;
+    if (typeof id !== 'string' || !document.getElementById(id)) return;
     location.replace('#' + id);
   }
 
@@ -362,7 +363,7 @@
   document.documentElement.classList.add('sym-boot', 'sym-ready');
 
   startGround();
-  if (!reduceMotion) startThreads();
+  if (!reduceMotion && document.querySelector('.ten')) startThreads();
 
   followOldAnchor();
   window.addEventListener('hashchange', followOldAnchor);
@@ -370,7 +371,7 @@
   var glide = function () { setTimeout(function () { document.documentElement.classList.add('sym-glide'); }, 0); };
   if (document.readyState === 'complete') glide();
   else window.addEventListener('load', glide);
-  if (!reduceMotion) {
+  if (!reduceMotion && story) {
     draw();
     if (document.fonts) document.fonts.ready.then(draw);
   }

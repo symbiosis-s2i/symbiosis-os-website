@@ -6,6 +6,7 @@ folder are the site.
 ```
 python3 -m http.server 8901      # then open http://localhost:8901
 node scripts/build-en.mjs        # after every change of index.html or i18n.js
+node scripts/build-pages.mjs     # after every change in scripts/pages/, or of a text in i18n.js that the inner pages share
 node scripts/check.mjs           # before every commit
 ```
 
@@ -20,6 +21,9 @@ language switcher that marks the wrong language.
 |---|---|
 | `index.html` | The Bulgarian page at `/`, with its texts in the markup |
 | `en/index.html` | The English page at `/en/`, made by `scripts/build-en.mjs`. Never edited by hand |
+| `video/`, `ai-search/`, `features/`, `start/` and the same under `en/` | The four inner pages, made by `scripts/build-pages.mjs`. Never edited by hand |
+| `scripts/pages/` | What they are made from: one file for each page with its two languages side by side, and `shell.mjs` with the head, header and footer |
+| `pages.css` | What only the inner pages need, on top of `styles.css` |
 | `i18n.js` | Bulgarian and English: every `data-i` (text) and `data-ia` (attribute) of the markup, and `META` (title and description). Only the scripts read it, the pages do not load it |
 | `styles.css` | Fonts, colours, layout, breakpoints, motion, high contrast, print |
 | `app.js` | The menu, the line of the story, the list of industries, old links |
@@ -47,6 +51,18 @@ language switcher that marks the wrong language.
 
 Each thing is said once, and the menu names the sections in this order. Before adding a section, check that no other one
 answers the same question.
+
+## The inner pages
+
+Each goes deeper into one question and the home page stays short: `/video/` (the studio and the editor), `/ai-search/` (the audit
+and the campaign pages), `/features/` (the whole list), `/start/` (the six steps and what is needed from the client). Their menu
+names the four of them, the symbol leads home, and each ends with a link to the next one. The home page does not link to them yet.
+
+- A text stands once, as `t('Български', 'English')`. The space after a Bulgarian word of one letter becomes a no-break space by itself.
+- Words the home page has too (menu, buttons, footer, the days of the steps, answers) are read from `i18n.js` with `home('key')`.
+- The list of `/features/` follows the app's own Guide (`src/config/guide.ts` there). When the app gains or loses something, change both.
+- The example is the same as on the home page: the audit names Студио Север third in ChatGPT, and the page for the monthly package has
+  46 visits and one new client.
 
 ## Language
 
