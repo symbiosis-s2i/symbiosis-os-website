@@ -1,0 +1,4 @@
+# Old links to /?lang=en go to the dedicated English page. In Netlify's _redirects syntax a query parameter is its own
+# matcher field between from and to (/store id=:id /blog/:id 301): "from path, matcher field lang=en, to, status".
+# Netlify forwards matching query parameters, so /en/?lang=en can arrive - /en/ serves English HTML with canonical /en/.
+/  lang=en  /en/  301
