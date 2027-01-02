@@ -56,7 +56,7 @@ answers the same question.
 
 Each goes deeper into one question and the home page stays short: `/video/` (the studio and the editor), `/ai-search/` (the audit
 and the campaign pages), `/features/` (the whole list), `/start/` (the six steps and what is needed from the client). Their menu
-names the four of them, the symbol leads home, and each ends with a link to the next one. The home page does not link to them yet.
+names the four of them, the symbol leads home, and each ends with a link to the next one. The home page links to them from its footer.
 
 - A text stands once, as `t('Български', 'English')`. The space after a Bulgarian word of one letter becomes a no-break space by itself.
 - Words the home page has too (menu, buttons, footer, the days of the steps, answers) are read from `i18n.js` with `home('key')`.
